@@ -33,7 +33,7 @@
       posts.slice(0, 3).forEach(({ id, article, title }, index) => {
         const card = make('a', `blog-card reveal vis${index ? ` d${index}` : ''}`);
         card.href = `blog.html#${encodeURIComponent(id)}`;
-        const image = article.querySelector('.article-image img');
+        const image = article.querySelector('.article-gallery img, .article-image img');
         if (image?.getAttribute('src')) {
           const media = make('div', 'home-blog-media');
           const thumb = make('img');

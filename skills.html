@@ -148,6 +148,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
 @media(max-width:840px){.wrap{padding:0 20px;}.nav-links{display:none;}.nav-ham{display:grid;place-items:center;}}
 </style>
 <link rel="stylesheet" href="assets/css/portfolio.css">
+<script src="assets/js/theme-boot.js"></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav-accessibility.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
 
@@ -181,9 +185,9 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
 
 <div class="wrap">
   <section class="page-hero">
-    <div class="page-eyebrow reveal">Capabilities</div>
-    <h1 class="page-h1 reveal reveal-d1">Skills &amp; Strengths</h1>
-    <p class="page-sub reveal reveal-d2">An organized overview of my academic, communication, language, and practical abilities.</p>
+    <div class="page-eyebrow reveal"><!-- EDIT:page-eyebrow:START -->Capabilities<!-- EDIT:page-eyebrow:END --></div>
+    <h1 class="page-h1 reveal reveal-d1"><!-- EDIT:page-h1:START -->Skills &amp; Strengths<!-- EDIT:page-h1:END --></h1>
+    <p class="page-sub reveal reveal-d2"><!-- EDIT:page-sub:START -->An organized overview of my academic, communication, language, and practical abilities.<!-- EDIT:page-sub:END --></p>
   </section>
 
   <div class="skills-main">
@@ -193,11 +197,12 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
       <!-- Group 1 -->
       <div class="skill-group reveal">
         <div class="group-label">
-          <span class="group-label-text">Core Academic &amp; Thinking</span>
+          <span class="group-label-text"><!-- EDIT:group1-label:START -->Core Academic &amp; Thinking<!-- EDIT:group1-label:END --></span>
           <span class="group-label-line"></span>
         </div>
 
-        <div class="skill-item">
+        <!-- SKITEM:group1-research:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Research &amp; Study</span>
             <span class="skill-level">Advanced</span>
@@ -205,8 +210,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="88"></div></div>
           <div class="skill-desc">Systematic reading, structured note-taking, referencing sources, and summarizing ideas clearly.</div>
         </div>
+<!-- SKITEM:group1-research:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group1-thinking:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Critical Thinking</span>
             <span class="skill-level">Advanced</span>
@@ -214,8 +221,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="82"></div></div>
           <div class="skill-desc">Analyzing arguments, comparing viewpoints, and forming well-reasoned conclusions.</div>
         </div>
+<!-- SKITEM:group1-thinking:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group1-history:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Historical Analysis</span>
             <span class="skill-level">Strong</span>
@@ -223,8 +232,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="75"></div></div>
           <div class="skill-desc">Reading primary and secondary sources; connecting past events to present context.</div>
         </div>
+<!-- SKITEM:group1-history:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group1-islamic-studies:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Islamic Studies</span>
             <span class="skill-level">Strong</span>
@@ -232,16 +243,20 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="78"></div></div>
           <div class="skill-desc">Textual reading, ethical reflection, and practical application of learned principles.</div>
         </div>
+<!-- SKITEM:group1-islamic-studies:END -->
+      
+        <!-- GROUP:group1:INSERT -->
       </div>
 
       <!-- Group 2 -->
       <div class="skill-group reveal reveal-d1">
         <div class="group-label">
-          <span class="group-label-text">Communication &amp; Community</span>
+          <span class="group-label-text"><!-- EDIT:group2-label:START -->Communication &amp; Community<!-- EDIT:group2-label:END --></span>
           <span class="group-label-line"></span>
         </div>
 
-        <div class="skill-item">
+        <!-- SKITEM:group2-writing:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Writing &amp; Expression</span>
             <span class="skill-level">Strong</span>
@@ -249,8 +264,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="78"></div></div>
           <div class="skill-desc">Organizing thoughts clearly — essays, short reflections, study notes and summaries.</div>
         </div>
+<!-- SKITEM:group2-writing:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group2-presentation:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Presentation &amp; Discussion</span>
             <span class="skill-level">Good</span>
@@ -258,16 +275,20 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="70"></div></div>
           <div class="skill-desc">Leading study groups, participating in respectful dialogue and small community talks.</div>
         </div>
+<!-- SKITEM:group2-presentation:END -->
+      
+        <!-- GROUP:group2:INSERT -->
       </div>
 
       <!-- Group 3 -->
       <div class="skill-group reveal reveal-d2">
         <div class="group-label">
-          <span class="group-label-text">Technical &amp; Practical</span>
+          <span class="group-label-text"><!-- EDIT:group3-label:START -->Technical &amp; Practical<!-- EDIT:group3-label:END --></span>
           <span class="group-label-line"></span>
         </div>
 
-        <div class="skill-item">
+        <!-- SKITEM:group3-web-basics:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Web Basics (HTML / CSS)</span>
             <span class="skill-level">Practical</span>
@@ -275,8 +296,10 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="60"></div></div>
           <div class="skill-desc">Building and editing simple websites (like this one) using Acode and basic web tools.</div>
         </div>
+<!-- SKITEM:group3-web-basics:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group3-ai-learning:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">AI &amp; Online Learning</span>
             <span class="skill-level">Learning</span>
@@ -284,38 +307,49 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
           <div class="skill-bar"><div class="skill-bar-fill" data-w="48"></div></div>
           <div class="skill-desc">Curious and learning the basics of AI; following online courses and tutorials.</div>
         </div>
+<!-- SKITEM:group3-ai-learning:END -->
+      
+        <!-- GROUP:group3:INSERT -->
       </div>
 
       <!-- Group 4 -->
       <div class="skill-group reveal">
         <div class="group-label">
-          <span class="group-label-text">Languages</span>
+          <span class="group-label-text"><!-- EDIT:group4-label:START -->Languages<!-- EDIT:group4-label:END --></span>
           <span class="group-label-line"></span>
         </div>
 
-        <div class="skill-item">
+        <!-- SKITEM:group4-bengali:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Bengali (বাংলা)</span>
             <span class="skill-level">Native</span>
           </div>
           <div class="skill-bar"><div class="skill-bar-fill" data-w="98"></div></div>
         </div>
+<!-- SKITEM:group4-bengali:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group4-english:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">English</span>
             <span class="skill-level">Fluent</span>
           </div>
           <div class="skill-bar"><div class="skill-bar-fill" data-w="82"></div></div>
         </div>
+<!-- SKITEM:group4-english:END -->
 
-        <div class="skill-item">
+        <!-- SKITEM:group4-hindi:START -->
+<div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">Hindi (हिन्दी)</span>
             <span class="skill-level">Conversational</span>
           </div>
           <div class="skill-bar"><div class="skill-bar-fill" data-w="70"></div></div>
         </div>
+<!-- SKITEM:group4-hindi:END -->
+      
+        <!-- GROUP:group4:INSERT -->
       </div>
 
     </main>
@@ -323,22 +357,23 @@ aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;}
     <!-- RIGHT ASIDE -->
     <aside class="reveal reveal-d1">
       <div class="aside-photo">
-        <img src="riyad_skil.jpg" alt="Riyad Bin Alom">
+        <img src="riyad_skil.jpg" alt="Riyad Bin Alom in a school setting beside an anatomy model">
       </div>
 
       <div class="aside-card">
         <div class="aside-card-title"><i class="fa-solid fa-bolt"></i> Quick Summary</div>
-        <div class="aside-card-body">
+        <div class="aside-card-body"><!-- EDIT:summary-text:START -->
           Student with a disciplined study approach. Strengths in close reading, structured notes, balanced thinking, and clear expression. Open to collaborations and learning new tools.
-        </div>
+        <!-- EDIT:summary-text:END --></div>
       </div>
 
       <div class="aside-card">
         <div class="aside-card-title"><i class="fa-solid fa-gears"></i> How I Work</div>
         <ul class="aside-card-body">
-          <li>Short study sessions with focused notes</li>
-          <li>Regular review and simple teaching to remember better</li>
-          <li>Respectful discussion and humility in debate</li>
+          <!-- WORK:INSERT -->
+          <!-- WORKITEM:work1:START --><li>Short study sessions with focused notes</li><!-- WORKITEM:work1:END -->
+          <!-- WORKITEM:work2:START --><li>Regular review and simple teaching to remember better</li><!-- WORKITEM:work2:END -->
+          <!-- WORKITEM:work3:START --><li>Respectful discussion and humility in debate</li><!-- WORKITEM:work3:END -->
         </ul>
       </div>
     </aside>

@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Blog — Riyad Bin Alom</title>
+<meta name="description" content="Reflections and essays by Riyad Bin Alom in English and Bengali.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
@@ -230,6 +231,10 @@ a{color:inherit;text-decoration:none;}
 @media(max-width:400px){.nav-name{font-size:14.5px;}.nav-brand{gap:10px;}}
 </style>
 <link rel="stylesheet" href="assets/css/portfolio.css">
+<script src="assets/js/theme-boot.js"></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav-accessibility.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
 
@@ -266,7 +271,7 @@ a{color:inherit;text-decoration:none;}
   <section class="page-hero">
     <div class="page-eyebrow reveal">Reflections</div>
     <h1 class="page-h1 reveal reveal-d1">The Blog</h1>
-    <p class="page-sub reveal reveal-d1">Short reflections on faith, solitude, society, and the quiet weight of thinking differently.</p>
+    <p class="page-sub reveal reveal-d1">Essays and reflections in English and Bengali, written from a student’s desk in Bangladesh.</p>
   </section>
 
   <div class="blog-layout">
@@ -274,7 +279,24 @@ a{color:inherit;text-decoration:none;}
     <!-- ARTICLES -->
     <main>
 
+      <section class="blog-feed-tools" role="search" aria-label="Search the writing archive">
+        <label class="blog-search-label" for="blogSearch">Find a reflection</label>
+        <div class="blog-search-row">
+          <input id="blogSearch" type="search" autocomplete="off" placeholder="Search titles, topics, or words…">
+          <button class="blog-search-clear" id="blogSearchClear" type="button" aria-label="Clear search">Clear</button>
+        </div>
+        <div class="blog-filter-row" id="blogTagFilters" aria-label="Filter by topic"></div>
+        <p class="blog-results" id="blogResults" aria-live="polite"></p>
+      </section>
+
 <!-- ADMIN:INSERT-AFTER -->
+
+      <section class="blog-empty-state" id="blogEmptyState" aria-live="polite" aria-labelledby="blogEmptyTitle">
+        <div class="page-eyebrow">A quiet page</div>
+        <h2 id="blogEmptyTitle" class="sec-h2">New reflections are on the way.</h2>
+        <p>The notebook is open. When a new piece is ready, it will appear here in English or Bengali.</p>
+        <a href="contact.html" class="btn-ghost"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
+      </section>
 
 <!-- POST:post-1792485208682:START -->
       <article class="article reveal visible" id="post-1792485208682">
@@ -284,9 +306,7 @@ a{color:inherit;text-decoration:none;}
         </div>
         <h1 class="article-h1">Meet Miku: A Free Personal AI Assistant That Runs My PC</h1>
 
-        <div class="article-image">
-          <img src="uploads/1792485206681-photo.jpg" alt="Meet Miku: A Free Personal AI Assistant That Runs My PC">
-        </div>
+        <div class="article-placeholder" role="img" aria-label="Cover image not available for the MIKU article"><div><strong>MIKU</strong><span>Cover image unavailable</span></div></div>
 
         <p class="article-p">MIKU is a personal AI assistant that lives on my PC and does real work. It can find files, organize folders, launch applications, search the web, manage notes, and remember what matters to me. With more than 25 built-in tools, MIKU is designed to go beyond ordinary AI conversations and help with practical desktop tasks. My goal was to build it using the computer I already own, without requiring a dedicated graphics card or paid AI subscriptions.</p>
 
@@ -496,7 +516,7 @@ a{color:inherit;text-decoration:none;}
 
 <!-- POST:post-4:START -->
       <!-- Article 4 (Bengali) -->
-      <article class="article reveal">
+      <article class="article reveal" id="post-4">
         <div class="article-meta">
           <span class="article-tag">বাংলা · গল্প</span>
           <span class="article-date">2026</span>
@@ -546,7 +566,14 @@ a{color:inherit;text-decoration:none;}
     </aside>
 
   </div>
+  <div class="blog-load-more-wrap"><button class="btn-ghost" id="blogLoadMore" type="button" hidden>Show more reflections</button></div>
 </div>
+
+<dialog class="blog-lightbox" id="blogLightbox" aria-label="Image viewer">
+  <button class="blog-lightbox-close" id="blogLightboxClose" type="button" aria-label="Close image viewer">×</button>
+  <img id="blogLightboxImage" alt="">
+  <p id="blogLightboxCaption"></p>
+</dialog>
 
 <footer class="footer">
   <div class="wrap">
@@ -574,5 +601,7 @@ mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.07});
 document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
 </script>
+<script src="assets/js/blog-empty.js" defer></script>
+<script src="assets/js/blog-feed.js" defer></script>
 </body>
 </html>

@@ -1136,6 +1136,10 @@ a{color:inherit;text-decoration:none;}
 }
 </style>
 <link rel="stylesheet" href="assets/css/portfolio.css">
+<script src="assets/js/theme-boot.js"></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav-accessibility.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
 <div class="ambient"></div>
@@ -1201,8 +1205,8 @@ a{color:inherit;text-decoration:none;}
       </div>
       <div class="stat-sep"></div>
       <div class="stat">
-        <div class="stat-n">∞</div>
-        <div class="stat-l">Ideas Left</div>
+        <div class="stat-n">WIP</div>
+        <div class="stat-l">Next projects</div>
       </div>
     </div>
   </section>
@@ -1253,25 +1257,25 @@ a{color:inherit;text-decoration:none;}
         </div>
 
         <div class="app-title-row">
-          <div class="app-title">HISAB</div>
-          <div class="app-tagline">your money, your power</div>
+          <div class="app-title"><!-- EDIT:hisab-title:START -->HISAB<!-- EDIT:hisab-title:END --></div>
+          <div class="app-tagline"><!-- EDIT:hisab-tagline:START -->your money, your power<!-- EDIT:hisab-tagline:END --></div>
         </div>
 
-        <p class="app-desc">
+        <p class="app-desc"><!-- EDIT:hisab-desc:START -->
           HISAB is a personal finance tracker built to give you full control over your money.
           Track income, expenses, and savings — all in one clean, powerful app.
-          Know where every taka goes. Because financial clarity is true power.
+          Know where every taka goes. Because financial clarity is true power.<!-- EDIT:hisab-desc:END -->
         </p>
 
         <div class="app-features">
-          <div class="app-feat-pill"><i class="fa-solid fa-chart-line"></i> Expense Tracking</div>
-          <div class="app-feat-pill"><i class="fa-solid fa-wallet"></i> Budget Management</div>
-          <div class="app-feat-pill"><i class="fa-solid fa-bolt"></i> Fast & Offline</div>
-          <div class="app-feat-pill"><i class="fa-solid fa-lock"></i> 100% Private</div>
+          <div class="app-feat-pill"><i class="fa-solid fa-chart-line"></i> <!-- EDIT:hisab-feat1:START -->Expense Tracking<!-- EDIT:hisab-feat1:END --></div>
+          <div class="app-feat-pill"><i class="fa-solid fa-wallet"></i> <!-- EDIT:hisab-feat2:START -->Budget Management<!-- EDIT:hisab-feat2:END --></div>
+          <div class="app-feat-pill"><i class="fa-solid fa-bolt"></i> <!-- EDIT:hisab-feat3:START -->Fast &amp; Offline<!-- EDIT:hisab-feat3:END --></div>
+          <div class="app-feat-pill"><i class="fa-solid fa-lock"></i> <!-- EDIT:hisab-feat4:START -->100% Private<!-- EDIT:hisab-feat4:END --></div>
         </div>
 
         <div class="app-cta-row">
-          <a href="https://apps.volt.build/371dc59a-289c-4880-9c26-2705a97d773c/android.debug.apk"
+          <a id="hisab-download-link" href="https://apps.volt.build/371dc59a-289c-4880-9c26-2705a97d773c/android.debug.apk"
              class="btn-download" download>
             <i class="fa-solid fa-circle-down"></i>
             Download APK
@@ -1422,7 +1426,8 @@ a{color:inherit;text-decoration:none;}
   </div>
 
   <!-- ── FEATURED: EID MUBARAK ── -->
-  <a href="https://riyadbinalom78-ai.github.io/eid-mubarak-/" target="_blank" class="site-featured reveal">
+  <!-- SITE:site-eid:START -->
+  <a href="https://riyadbinalom78-ai.github.io/eid-mubarak-/" target="_blank" rel="noopener noreferrer" class="site-featured reveal">
     <div class="sf-visual">
       <div class="sf-glow"></div>
       <div class="sf-emoji">🌙</div>
@@ -1440,12 +1445,15 @@ a{color:inherit;text-decoration:none;}
       </div>
     </div>
   </a>
+  <!-- SITE:site-eid:END -->
 
   <!-- ── GRID: 2 MORE SITES ── -->
   <div class="sites-grid">
+    <!-- SITES:INSERT -->
 
     <!-- Military Memories -->
-    <a href="https://riyadbinalom78-ai.github.io/military-memories/" target="_blank" class="site-card reveal">
+    <!-- SITE:site-military:START -->
+    <a href="https://riyadbinalom78-ai.github.io/military-memories/" target="_blank" rel="noopener noreferrer" class="site-card reveal">
       <div class="sc-visual" style="background:linear-gradient(135deg,#0b120e,#121e14);">
         <div class="sc-glow" style="background:radial-gradient(circle,rgba(74,127,165,0.2),transparent 70%);"></div>
         <div class="sc-emoji">🎖️</div>
@@ -1463,9 +1471,11 @@ a{color:inherit;text-decoration:none;}
         </div>
       </div>
     </a>
+    <!-- SITE:site-military:END -->
 
     <!-- Personal Portfolio (on GitHub) -->
-    <a href="https://riyadbinalom78-ai.github.io/riyadbinalom/" target="_blank" class="site-card em reveal rd1">
+    <!-- SITE:site-portfolio:START -->
+    <a href="https://riyadbinalom78-ai.github.io/riyadbinalom/" target="_blank" rel="noopener noreferrer" class="site-card em reveal rd1">
       <div class="sc-visual" style="background:linear-gradient(135deg,#0e150b,#16200e);">
         <div class="sc-glow" style="background:radial-gradient(circle,rgba(39,174,116,0.2),transparent 70%);"></div>
         <div class="sc-emoji">🧑‍💻</div>
@@ -1483,6 +1493,7 @@ a{color:inherit;text-decoration:none;}
         </div>
       </div>
     </a>
+    <!-- SITE:site-portfolio:END -->
 
   </div>
 
@@ -1533,9 +1544,9 @@ a{color:inherit;text-decoration:none;}
       </div>
       <div class="gc-body">
         <div class="gc-badge"><i class="fa-solid fa-circle-play"></i> Snake Game</div>
-        <div class="gc-h">Snake Cyber — by Riyad Bin Alom</div>
+        <div class="gc-h"><!-- EDIT:game1-title:START -->Snake Cyber — by Riyad Bin Alom<!-- EDIT:game1-title:END --></div>
         <div class="gc-p">
-          <p style="margin-bottom:10px;">A cyberpunk reimagining of the classic Nokia Snake game. Acid Green theme, CRT scanline effect, and retro phosphor glow. Control via D-pad, keyboard, or swipe. Eat, grow, survive — and enter secret HACK codes for special powers.</p>
+          <p style="margin-bottom:10px;"><!-- EDIT:game1-desc:START -->A cyberpunk reimagining of the classic Nokia Snake game. Acid Green theme, CRT scanline effect, and retro phosphor glow. Control via D-pad, keyboard, or swipe. Eat, grow, survive — and enter secret HACK codes for special powers.<!-- EDIT:game1-desc:END --></p>
 
           <div class="hack-codes">
             <div class="hack-code-row green">
@@ -1557,7 +1568,7 @@ a{color:inherit;text-decoration:none;}
           </div>
         </div>
         <div class="gc-actions">
-          <a href="snake-game.html" class="btn-play"><i class="fa-solid fa-play"></i> Play Now</a>
+          <a id="game1-play-link" href="snake-game.html" class="btn-play"><i class="fa-solid fa-play"></i> Play Now</a>
           <span class="btn-ghost"><i class="fa-solid fa-circle-info"></i> Info</span>
         </div>
       </div>
@@ -1578,14 +1589,14 @@ a{color:inherit;text-decoration:none;}
       </div>
       <div class="gc-body">
         <div class="gc-badge pong-badge"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Pong Game · New!</div>
-        <div class="gc-h">Pong — Classic Reimagined</div>
-        <p class="gc-p">
+        <div class="gc-h"><!-- EDIT:game2-title:START -->Pong — Classic Reimagined<!-- EDIT:game2-title:END --></div>
+        <p class="gc-p"><!-- EDIT:game2-desc:START -->
           The legendary two-paddle classic — rebuilt with a sleek modern coat. Smooth ball physics, responsive controls, and that satisfying &quot;tok&quot; every time the ball connects. Whether you're going solo against the AI or challenging a friend, this is pure arcade joy.
           <br><br>
-          Simple to pick up. Hard to put down. The oldest game in the book, made fresh again.
+          Simple to pick up. Hard to put down. The oldest game in the book, made fresh again.<!-- EDIT:game2-desc:END -->
         </p>
         <div class="gc-actions">
-          <a href="pong.html" class="btn-play pong-play"><i class="fa-solid fa-play"></i> Play Now</a>
+          <a id="game2-play-link" href="pong.html" class="btn-play pong-play"><i class="fa-solid fa-play"></i> Play Now</a>
           <span class="btn-ghost"><i class="fa-solid fa-circle-info"></i> Info</span>
         </div>
       </div>
@@ -1596,12 +1607,14 @@ a{color:inherit;text-decoration:none;}
   <!-- ── COMING SOON ── -->
   <div class="coming-row reveal">
     <span class="coming-row-label"><span class="pulse"></span> &nbsp;In the pipeline</span>
+    <!-- EDIT:coming-soon:START -->
     <div class="coming-pill"><i class="fa-solid fa-brain"></i> AI Project</div>
     <div class="coming-pill"><i class="fa-solid fa-store"></i> Business Tool</div>
     <div class="coming-pill"><i class="fa-solid fa-scroll"></i> Bangla Blog Platform</div>
     <div class="coming-pill"><i class="fa-solid fa-mobile-screen"></i> HISAB iOS</div>
     <div class="coming-pill"><i class="fa-solid fa-gamepad"></i> Game #3</div>
     <div class="coming-pill"><i class="fa-solid fa-ellipsis"></i> More</div>
+    <!-- EDIT:coming-soon:END -->
   </div>
 
   <!-- ── CTA ── -->

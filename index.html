@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Riyad Bin Alom — Welcome to My World</title>
+<title>Riyad Bin Alom — Student, Writer &amp; Web Development Learner</title>
+<meta name="description" content="Riyad Bin Alom is a student from Bangladesh exploring faith, science, writing, and web development.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
@@ -808,6 +809,10 @@ img{display:block;max-width:100%;}
 }
 </style>
 <link rel="stylesheet" href="assets/css/portfolio.css">
+<script src="assets/js/theme-boot.js"></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav-accessibility.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body class="locked">
 
@@ -880,7 +885,7 @@ img{display:block;max-width:100%;}
   <div class="hero-text">
     <div class="hero-eyebrow">
       <span class="line"></span>
-      Welcome to my world
+      <!-- EDIT:hero-eyebrow:START -->Welcome to my world<!-- EDIT:hero-eyebrow:END -->
     </div>
 
     <h1 class="hero-h1">
@@ -888,19 +893,19 @@ img{display:block;max-width:100%;}
     </h1>
 
     <p class="hero-subtitle">
-      Where curiosity meets purpose,<br>and ideas take flight
+      <!-- EDIT:hero-subtitle:START -->Where curiosity meets purpose,<br>and ideas take flight<!-- EDIT:hero-subtitle:END -->
     </p>
 
     <div class="hero-div">
       <span></span>
-      <small>From Bangladesh, to the world</small>
+      <small><!-- EDIT:hero-small:START -->From Bangladesh, to the world<!-- EDIT:hero-small:END --></small>
     </div>
 
     <p class="hero-desc">
-      A passionate seeker of truth weaving together
+      <!-- EDIT:hero-desc:START -->A student and seeker weaving together
       <strong>Islamic wisdom</strong>, <strong>scientific curiosity</strong>,
-      and the art of storytelling. I believe in authentic voices
-      that illuminate minds and transform hearts.
+      storytelling, and a growing interest in <strong>web development</strong>.
+      I learn by asking questions and making small things for the web.<!-- EDIT:hero-desc:END -->
     </p>
 
     <div class="hero-cta">
@@ -914,25 +919,28 @@ img{display:block;max-width:100%;}
 
     <div class="hero-stats">
       <div class="stat">
-        <div class="stat-n">2</div>
-        <div class="stat-l">Languages</div>
+        <div class="stat-n"><!-- EDIT:stat1-n:START -->3<!-- EDIT:stat1-n:END --></div>
+        <div class="stat-l"><!-- EDIT:stat1-l:START -->Live websites<!-- EDIT:stat1-l:END --></div>
       </div>
       <div class="stat-sep"></div>
       <div class="stat">
-        <div class="stat-n">∞</div>
-        <div class="stat-l">Curiosity</div>
+        <div class="stat-n"><!-- EDIT:stat2-n:START -->1<!-- EDIT:stat2-n:END --></div>
+        <div class="stat-l"><!-- EDIT:stat2-l:START -->Mobile app<!-- EDIT:stat2-l:END --></div>
       </div>
       <div class="stat-sep"></div>
       <div class="stat">
-        <div class="stat-n">1</div>
-        <div class="stat-l">Purpose</div>
+        <div class="stat-n"><!-- EDIT:stat3-n:START -->2<!-- EDIT:stat3-n:END --></div>
+        <div class="stat-l"><!-- EDIT:stat3-l:START -->Browser games<!-- EDIT:stat3-l:END --></div>
       </div>
     </div>
   </div>
 
-  <!-- Right: Photo -->
+  <!-- Optional Three.js curiosity constellation; the portrait and text remain the fallback. -->
   <div class="hero-img">
-    <img src="riyad.jpg" alt="Riyad Bin Alom" loading="eager">
+    <div class="curiosity-scene" id="curiosityScene" aria-hidden="true"><canvas></canvas></div>
+    <div class="orbit-caption" aria-hidden="true"><span>Faith</span><span>Science</span><span>Stories</span><span>Web</span></div>
+    <img src="riyad.jpg" alt="Portrait of Riyad Bin Alom outdoors, with his face centered and clearly visible." loading="eager" fetchpriority="high">
+    <div class="hero-photo-note">Student · Bangladesh</div>
     <div class="hero-img-ov"></div>
     <div class="img-corner">
       <svg viewBox="0 0 100 100">
@@ -944,6 +952,21 @@ img{display:block;max-width:100%;}
 </section>
 
 
+
+<!-- ════════ LAB FEATURE ════════ -->
+<section class="lab-home-feature">
+  <div class="wrap">
+    <div class="feature-heading">
+      <div><div class="sec-eye">The Lab</div><h2 class="sec-h2">Things I’m making</h2></div>
+      <p>Small websites, a mobile finance app, and browser games — projects gathered in one place.</p>
+    </div>
+    <div class="lab-feature-grid">
+      <article class="lab-feature-card"><span>Android app · Finance</span><strong>HISAB</strong><a href="lab.html">Explore the project →</a></article>
+      <article class="lab-feature-card"><span>Browser games</span><strong>Snake &amp; Pong</strong><a href="lab.html">Play and explore →</a></article>
+      <article class="lab-feature-card"><span>In progress · Details forthcoming</span><strong>Kairo AI</strong><a href="lab.html">Visit the Lab →</a></article>
+    </div>
+  </div>
+</section>
 
 <!-- ════════ ABOUT / BENTO ════════ -->
 <section class="section">
@@ -1026,10 +1049,10 @@ img{display:block;max-width:100%;}
         <div class="socials" style="margin-top:22px;">
           <span class="soc-label">Find me</span>
           <div class="soc-row">
-            <a class="soc-ic" href="https://www.facebook.com/share/184vgdmKC6/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a class="soc-ic" href="https://x.com/Riyad_Bin_Alom" target="_blank" title="X"><i class="fab fa-x-twitter"></i></a>
-            <a class="soc-ic" href="https://www.instagram.com/riyadbinal0m" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-            <a class="soc-ic" href="#" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a class="soc-ic" href="https://www.facebook.com/share/184vgdmKC6/" target="_blank" title="Facebook" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a class="soc-ic" href="https://x.com/Riyad_Bin_Alom" target="_blank" title="X" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+            <a class="soc-ic" href="https://www.instagram.com/riyadbinal0m" target="_blank" title="Instagram" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a class="soc-ic" href="https://www.youtube.com/@3RiyadBinalom" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube</span></a>
           </div>
         </div>
       </div>
@@ -1115,8 +1138,8 @@ const heroEls = document.querySelectorAll(
   '.hero-eyebrow,.hero-h1,.hero-subtitle,.hero-div,.hero-desc,.hero-cta,.hero-stats'
 );
 // Keep the intro brief so visitors reach the content quickly.
-const INTRO_MS = 1500;
-const FADE_MS = 900;
+const INTRO_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
+const FADE_MS = 350;
 
 function finishIntro(){
   introEl.classList.add('hide');
@@ -1200,5 +1223,6 @@ secretCopy.addEventListener('click', () => {
 <script src="assets/js/home-blog.js" defer></script>
 
 <script src="assets/js/social-links.js" defer></script>
+<script type="module" src="assets/js/curiosity-scene.js"></script>
 </body>
 </html>

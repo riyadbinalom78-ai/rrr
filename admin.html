@@ -26,6 +26,10 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 .modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,17,22,.48);align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}.modal-overlay.show{display:flex}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);max-height:min(88vh,720px);overflow:auto}.modal-icon{width:40px;height:40px;border-radius:11px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-size:15px;margin-bottom:12px}.modal-title{font-size:14.5px;font-weight:800;margin-bottom:6px}.modal-text{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:18px}.modal-text strong{color:var(--text)}.modal-btns{display:flex;gap:8px}.modal-btns .btn{flex:1}
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-two{grid-template-columns:1fr}}@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 80px}.topbar-inner{padding:0 14px}.topbar-meta{gap:5px}.section-tag{display:none}.page-title{font-size:23px}.dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:14px}.stat-value{font-size:20px}.profile-hero{align-items:flex-start;flex-direction:column}.profile-status{align-self:flex-start}.quick-actions{grid-template-columns:1fr}.row-inline{flex-wrap:wrap}}@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr}.gate-card{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+<script src="assets/js/theme-boot.js"></script>
+<script src="assets/js/theme.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
 
@@ -61,7 +65,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
       <div class="panel">
         <div class="panel-head"><div><div class="panel-title">Profile Photo</div><div class="panel-note">Replaces the hero photo (riyad.jpg)</div></div></div>
         <input type="file" id="home-photo" accept="image/*" onchange="previewPhoto(event,'home-photo-preview')">
-        <div class="photo-preview" id="home-photo-preview" style="display:none;"><img id="home-photo-img"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
+        <div class="photo-preview" id="home-photo-preview" style="display:none;"><img id="home-photo-img" alt="Selected home portrait preview"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
         <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="uploadFixedPhoto('home-photo','riyad.jpg','homePhotoStatus')"><i class="fa-solid fa-upload"></i> Upload Photo</button></div>
         <div class="alert" id="homePhotoStatus"></div>
       </div>
@@ -89,70 +93,9 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
         </div>
       </details>
 
-      <details class="mini"><summary>About Section Header <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body">
-          <label>Eyebrow</label><input type="text" class="fld-home" data-key="about-eye">
-          <label>Heading (2 lines)</label><textarea class="fld-home" data-key="about-h2" data-multiline="1"></textarea>
-          <label>Paragraph</label><textarea class="fld-home" data-key="about-p"></textarea>
-        </div>
-      </details>
+      <div class="panel"><p class="panel-note">The home editor updates the hero copy, verified project counts, and portrait. The remaining sections stay in the page source so their layout and links remain intact.</p></div>
 
-      <details class="mini"><summary>Card — A Seeker of Truth <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body">
-          <label>Heading (2 lines)</label><textarea class="fld-home" data-key="card1-h" data-multiline="1"></textarea>
-          <label>Paragraph</label><textarea class="fld-home" data-key="card1-p"></textarea>
-          <label>Interest list</label>
-          <div class="grid2">
-            <input type="text" class="fld-home" data-key="int1-label">
-            <input type="text" class="fld-home" data-key="int2-label">
-            <input type="text" class="fld-home" data-key="int3-label">
-            <input type="text" class="fld-home" data-key="int4-label">
-            <input type="text" class="fld-home" data-key="int5-label" style="grid-column:1/-1;">
-          </div>
-        </div>
-      </details>
-
-      <details class="mini"><summary>Card — Islamic Studies <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="card2-h"><label>Paragraph</label><textarea class="fld-home" data-key="card2-p"></textarea></div>
-      </details>
-      <details class="mini"><summary>Card — Scientific Curiosity <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="card3-h"><label>Paragraph</label><textarea class="fld-home" data-key="card3-p"></textarea></div>
-      </details>
-      <details class="mini"><summary>Card — Origin (BD) <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Text</label><textarea class="fld-home" data-key="card4-p" data-bold="1"></textarea><div class="hint">Use **word** for bold.</div></div>
-      </details>
-      <details class="mini"><summary>Card — Reflective Writing <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="card5-h"><label>Paragraph</label><textarea class="fld-home" data-key="card5-p"></textarea></div>
-      </details>
-      <details class="mini"><summary>Card — Connect (heading/text only) <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body">
-          <label>Heading</label><input type="text" class="fld-home" data-key="card6-h">
-          <label>Paragraph</label><textarea class="fld-home" data-key="card6-p"></textarea>
-          <div class="hint"><i class="fa-solid fa-circle-info"></i> Social links themselves are managed from Contact.</div>
-        </div>
-      </details>
-
-      <details class="mini"><summary>Quote Section <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Quote text</label><textarea class="fld-home" data-key="quote-text"></textarea><label>Source</label><input type="text" class="fld-home" data-key="quote-src"></div>
-      </details>
-
-      <details class="mini"><summary>Blog Teaser <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="teaser-h"><label>Paragraph</label><textarea class="fld-home" data-key="teaser-p"></textarea></div>
-      </details>
-
-      <details class="mini"><summary>Palestine Section <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="pal-h"><label>Paragraph</label><textarea class="fld-home" data-key="pal-p"></textarea></div>
-      </details>
-
-      <details class="mini"><summary>Bottom CTA <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Heading</label><input type="text" class="fld-home" data-key="cta-h"><label>Paragraph</label><textarea class="fld-home" data-key="cta-p"></textarea></div>
-      </details>
-
-      <details class="mini"><summary>Footer <i class="fa-solid fa-chevron-down chev"></i></summary>
-        <div class="mini-body"><label>Tagline</label><input type="text" class="fld-home" data-key="footer-tag"></div>
-      </details>
-
-      <div class="panel">
+            <div class="panel">
         <div class="btn-row" style="margin-top:0;">
           <button class="btn btn-outline" onclick="loadHomeFields()"><i class="fa-solid fa-arrows-rotate"></i> Reload</button>
           <button class="btn btn-dark" id="homeSaveBtn" onclick="saveHomeFields()"><i class="fa-solid fa-floppy-disk"></i> Save Home Changes</button>
@@ -171,7 +114,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
       <div class="panel">
         <div class="panel-head"><div><div class="panel-title">Profile Photo</div><div class="panel-note">Replaces the about photo (riyad_about.jpg)</div></div></div>
         <input type="file" id="about-photo" accept="image/*" onchange="previewPhoto(event,'about-photo-preview')">
-        <div class="photo-preview" id="about-photo-preview" style="display:none;"><img id="about-photo-img"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
+        <div class="photo-preview" id="about-photo-preview" style="display:none;"><img id="about-photo-img" alt="Selected About photo preview"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
         <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="uploadFixedPhoto('about-photo','riyad_about.jpg','aboutPhotoStatus')"><i class="fa-solid fa-upload"></i> Upload Photo</button></div>
         <div class="alert" id="aboutPhotoStatus"></div>
       </div>
@@ -240,7 +183,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
       <div class="panel">
         <div class="panel-head"><div><div class="panel-title">Profile Photo</div><div class="panel-note">Replaces the skills photo (riyad_skil.jpg)</div></div></div>
         <input type="file" id="skill-photo" accept="image/*" onchange="previewPhoto(event,'skill-photo-preview')">
-        <div class="photo-preview" id="skill-photo-preview" style="display:none;"><img id="skill-photo-img"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
+        <div class="photo-preview" id="skill-photo-preview" style="display:none;"><img id="skill-photo-img" alt="Selected Skills photo preview"><span style="font-size:12px;color:var(--dim);">New photo selected</span></div>
         <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="uploadFixedPhoto('skill-photo','riyad_skil.jpg','skillPhotoStatus')"><i class="fa-solid fa-upload"></i> Upload Photo</button></div>
         <div class="alert" id="skillPhotoStatus"></div>
       </div>
@@ -302,17 +245,22 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
           <label>Content — blank line between paragraphs</label><textarea id="blogContent" oninput="blogUpdatePreview()" style="min-height:130px;"></textarea>
           <label>Closing quote (optional)</label><input type="text" id="blogQuote" oninput="blogUpdatePreview()">
 
-          <label>Image (optional)</label>
-          <input type="file" id="blogImageFile" accept="image/*" onchange="blogHandleImageSelect(event)">
-          <div class="photo-preview" id="blogImagePreviewWrap" style="display:none;"><img id="blogImagePreviewImg"><button class="btn btn-outline btn-sm" onclick="blogClearImage()">Remove</button></div>
+          <label for="blogImageFile">Images (optional, up to 8)</label>
+          <input type="file" id="blogImageFile" accept="image/*" multiple onchange="blogHandleImageSelect(event)">
+          <div class="hint">Images are resized and compressed before they are committed with the post. Add alt text and an optional caption to each image.</div>
+          <div class="blog-media-list" id="blogImageList" aria-live="polite"></div>
 
           <label>Video (optional)</label>
           <div class="seg"><div class="seg-btn active" id="blogVidYt" onclick="blogSetVideoMode('yt')">YouTube Link</div><div class="seg-btn" id="blogVidUp" onclick="blogSetVideoMode('upload')">Upload File</div></div>
           <div id="blogVideoYtWrap" style="margin-top:8px;"><input type="text" id="blogVideoUrl" placeholder="https://youtube.com/watch?v=..." oninput="blogUpdatePreview()"></div>
           <div id="blogVideoUpWrap" style="display:none;margin-top:8px;">
             <input type="file" id="blogVideoFile" accept="video/*" onchange="blogHandleVideoSelect(event)">
-            <div class="hint"><i class="fa-solid fa-triangle-exclamation"></i> Keep under ~20MB.</div>
+            <div class="hint"><i class="fa-solid fa-triangle-exclamation"></i> Keep under 20 MB. Video and poster publish together with the post.</div>
             <div class="photo-preview" id="blogVideoPreviewWrap" style="display:none;"><span style="font-size:12px;" id="blogVideoFileName"></span><button class="btn btn-outline btn-sm" onclick="blogClearVideo()">Remove</button></div>
+            <label for="blogPosterFile">Video poster image (optional)</label>
+            <input type="file" id="blogPosterFile" accept="image/*" onchange="blogHandlePosterSelect(event)">
+            <div class="hint">A frame is generated from the video when supported. Choose an image to replace it.</div>
+            <div id="blogPosterStatus" class="hint" aria-live="polite"></div>
           </div>
 
           <div class="preview">
@@ -945,7 +893,7 @@ async function saveLabFields(){
     const existingSiteRe = /<!-- SITE:[\w-]+:START -->[\s\S]*?<!-- SITE:[\w-]+:END -->\s*/g;
     content = content.replace(existingSiteRe, '');
     const siteBlocks = labSitesData.map(site => `<!-- SITE:${site.id}:START -->
-      <a href="${escapeHtml(site.url)}" target="_blank" class="site-card reveal">
+      <a href="${escapeHtml(site.url)}" target="_blank" class="site-card reveal" rel="noopener noreferrer">
         <div class="sc-visual"><div class="sc-emoji">${site.emoji}</div></div>
         <div class="sc-body">
           <div class="sc-tag">${escapeHtml(site.tag)}</div>
@@ -1314,6 +1262,7 @@ function closeDeleteModal(){
   blogPendingDeleteId = null; blogPendingDeleteTitle = null; blogPendingDeleteIsPost = false;
 }
 document.getElementById('confirmDeleteBtn').addEventListener('click', async function(){
+  if(window.blogV3HandleDelete){await window.blogV3HandleDelete(this);return}
   if(!blogPendingDeleteIsPost) { closeDeleteModal(); return; }
   const id = blogPendingDeleteId, title = blogPendingDeleteTitle;
   const btn = this;
@@ -1336,5 +1285,6 @@ document.getElementById('confirmDeleteBtn').addEventListener('click', async func
 document.getElementById('gatePw').addEventListener('input',()=>document.getElementById('gateErr').classList.remove('show'));
 
 </script>
+<script src="assets/js/admin-blog-v3.js" defer></script>
 </body>
 </html>
