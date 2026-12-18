@@ -26,9 +26,9 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 .modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,17,22,.48);align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}.modal-overlay.show{display:flex}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);max-height:min(88vh,720px);overflow:auto}.modal-icon{width:40px;height:40px;border-radius:11px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-size:15px;margin-bottom:12px}.modal-title{font-size:14.5px;font-weight:800;margin-bottom:6px}.modal-text{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:18px}.modal-text strong{color:var(--text)}.modal-btns{display:flex;gap:8px}.modal-btns .btn{flex:1}
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-two{grid-template-columns:1fr}}@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 80px}.topbar-inner{padding:0 14px}.topbar-meta{gap:5px}.section-tag{display:none}.page-title{font-size:23px}.dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:14px}.stat-value{font-size:20px}.profile-hero{align-items:flex-start;flex-direction:column}.profile-status{align-self:flex-start}.quick-actions{grid-template-columns:1fr}.row-inline{flex-wrap:wrap}}@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr}.gate-card{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=theme-toggle-7">
 <script src="assets/js/theme-boot.js"></script>
-<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/theme.js?v=theme-toggle-2" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
@@ -36,7 +36,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 <!-- ══════════════ PASSWORD GATE ══════════════ -->
 <div class="gate" id="gate"><div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gate-mark" aria-hidden="true">R</div><div class="gate-title" id="gateTitle">Admin Access</div><div class="gate-sub">Enter the password to continue</div><input type="password" id="gatePw" placeholder="Password" autocomplete="current-password" aria-label="Admin password"><button type="button" class="btn btn-dark" id="unlockBtn" onclick="checkPassword()"><i class="fa-solid fa-lock-open"></i> Unlock</button><div class="gate-err" id="gateErr" role="alert"><i class="fa-solid fa-triangle-exclamation"></i> Incorrect password</div></div></div>
 <div class="app" id="app">
-<div class="topbar"><div class="topbar-inner"><div class="topbar-left"><button type="button" class="ham-btn" id="menuBtn" onclick="openDrawer()" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div class="brand"><div class="brand-mark">R</div> Admin</div></div><div class="topbar-meta"><span class="section-tag" id="currentSectionTag">Dashboard</span><span class="conn-pill" id="connPill" aria-live="polite"><span class="dot"></span><span id="connLabel">Offline</span></span></div></div></div>
+<div class="topbar"><div class="topbar-inner"><div class="topbar-left"><div class="brand"><div class="brand-mark">R</div> Admin</div></div><div class="topbar-meta"><span class="section-tag" id="currentSectionTag">Dashboard</span><span class="conn-pill" id="connPill" aria-live="polite"><span class="dot"></span><span id="connLabel">Offline</span></span><button type="button" class="ham-btn" id="menuBtn" onclick="openDrawer()" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div></div></div>
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()" aria-hidden="true"></div>
 <aside class="drawer" id="drawer" aria-label="Admin navigation"><div class="drawer-head"><div class="brand"><div class="brand-mark">R</div> Navigation</div><button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="Close navigation"><i class="fa-solid fa-xmark"></i></button></div>
 <nav class="drawer-nav"><div class="drawer-section-label">Workspace</div><button type="button" class="drawer-item active" data-sec="dashboard" onclick="goSection('dashboard')"><i class="fa-solid fa-chart-line"></i> Dashboard</button><button type="button" class="drawer-item" data-sec="profile" onclick="goSection('profile')"><i class="fa-solid fa-user-gear"></i> My Profile</button><div class="drawer-div"></div><div class="drawer-section-label">Content</div><button type="button" class="drawer-item" data-sec="home" onclick="goSection('home')"><i class="fa-solid fa-house"></i> Home <span class="drawer-item-num">index</span></button><button type="button" class="drawer-item" data-sec="about" onclick="goSection('about')"><i class="fa-solid fa-user"></i> About</button><button type="button" class="drawer-item" data-sec="skill" onclick="goSection('skill')"><i class="fa-solid fa-code"></i> Skill</button><button type="button" class="drawer-item" data-sec="blog" onclick="goSection('blog')"><i class="fa-solid fa-pen-nib"></i> Blog</button><button type="button" class="drawer-item" data-sec="lab" onclick="goSection('lab')"><i class="fa-solid fa-rocket"></i> Lab</button><button type="button" class="drawer-item" data-sec="contact" onclick="goSection('contact')"><i class="fa-solid fa-envelope"></i> Contact</button></nav>
@@ -222,72 +222,93 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 
     <!-- ══════════════ BLOG (blog.html) ══════════════ -->
     <section class="page-section" id="sec-blog">
-      <div class="page-head">
-        <div class="page-title">Blog</div>
-        <div class="page-sub">Edits blog.html directly.</div>
+  <div class="page-head blog-admin-head">
+    <div><div class="page-title">Blog Management</div><div class="page-sub">Write and manage reflections published on your static Blog page.</div></div>
+    <button class="btn btn-dark" type="button" onclick="switchBlogTab('write')"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> New Post</button>
+  </div>
+
+  <div class="subtabs blog-admin-tabs" role="tablist" aria-label="Blog management">
+    <button class="subtab active" type="button" role="tab" aria-selected="true" data-sub="write" onclick="switchBlogTab('write')"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Compose</button>
+    <button class="subtab" type="button" role="tab" aria-selected="false" data-sub="posts" onclick="switchBlogTab('posts')"><i class="fa-solid fa-list" aria-hidden="true"></i> All Posts</button>
+  </div>
+
+  <div class="subpanel active" id="blogtab-write">
+    <div class="panel blog-composer-panel">
+      <div class="panel-head">
+        <div><div class="panel-title" id="blogFormTitle">New Post</div><div class="panel-note">Your changes publish directly to the Blog page.</div></div>
+        <span class="blog-admin-pill"><i class="fa-solid fa-globe" aria-hidden="true"></i> Static site</span>
       </div>
+      <div class="editing-flag" id="blogEditingFlag"><span><i class="fa-solid fa-pen" aria-hidden="true"></i> Editing: <span id="blogEditingTitle"></span></span><button type="button" class="blog-cancel-edit" onclick="blogCancelEdit()" aria-label="Cancel editing">Cancel</button></div>
 
-      <div class="subtabs">
-        <div class="subtab active" data-sub="write" onclick="switchBlogTab('write')">Write</div>
-        <div class="subtab" data-sub="posts" onclick="switchBlogTab('posts')">Posts</div>
-      </div>
-
-      <div class="subpanel active" id="blogtab-write">
-        <div class="panel">
-          <div class="panel-head"><div><div class="panel-title" id="blogFormTitle">New Post</div></div></div>
-          <div class="editing-flag" id="blogEditingFlag"><span><i class="fa-solid fa-pen"></i> Editing: <span id="blogEditingTitle"></span></span><span style="cursor:pointer;" onclick="blogCancelEdit()">✕</span></div>
-
+      <div class="blog-composer-grid">
+        <div class="blog-composer-fields">
           <label>Language</label>
-          <div class="seg"><div class="seg-btn active" id="blogLangEn" onclick="blogSetLang('en')">English</div><div class="seg-btn" id="blogLangBn" onclick="blogSetLang('bn')">বাংলা</div></div>
+          <div class="seg blog-language-seg" role="group" aria-label="Post language"><button type="button" class="seg-btn active" id="blogLangEn" onclick="blogSetLang('en')">English</button><button type="button" class="seg-btn" id="blogLangBn" onclick="blogSetLang('bn')">বাংলা</button></div>
 
-          <label>Title</label><input type="text" id="blogTitle" oninput="blogUpdatePreview()">
-          <label>Tag / Category</label><input type="text" id="blogTag" oninput="blogUpdatePreview()">
-          <label>Content — blank line between paragraphs</label><textarea id="blogContent" oninput="blogUpdatePreview()" style="min-height:130px;"></textarea>
-          <label>Closing quote (optional)</label><input type="text" id="blogQuote" oninput="blogUpdatePreview()">
+          <label for="blogTitle">Title</label><input type="text" id="blogTitle" autocomplete="off" oninput="blogUpdatePreview()" placeholder="Give this reflection a clear title">
+          <label for="blogTag">Topic</label><input type="text" id="blogTag" autocomplete="off" oninput="blogUpdatePreview()" placeholder="e.g. Writing, Science, Reflection">
+          <label for="blogContent">Post text <span class="blog-label-hint">Use a blank line between paragraphs</span></label><textarea id="blogContent" oninput="blogUpdatePreview()" placeholder="Write your reflection…" rows="5"></textarea>
+          <label for="blogQuote">Closing note <span class="blog-label-hint">Optional</span></label><input type="text" id="blogQuote" oninput="blogUpdatePreview()" placeholder="A final thought or quote">
 
-          <label for="blogImageFile">Images (optional, up to 8)</label>
-          <input type="file" id="blogImageFile" accept="image/*" multiple onchange="blogHandleImageSelect(event)">
-          <div class="hint">Images are resized and compressed before they are committed with the post. Add alt text and an optional caption to each image.</div>
+          <label for="blogImageFile">Photos <span class="blog-label-hint">Up to 8 · Add alt text to each</span></label>
+          <div class="blog-dropzone" id="blogImageDropZone">
+            <i class="fa-regular fa-images" aria-hidden="true"></i><strong>Drop photos here</strong><span>or choose one or more files</span>
+            <input type="file" id="blogImageFile" accept="image/*" multiple onchange="blogHandleImageSelect(event)">
+          </div>
+          <p class="blog-admin-help">Images are resized and compressed before publishing. Descriptive alt text is required; captions are optional. Drag the cards to reorder.</p>
           <div class="blog-media-list" id="blogImageList" aria-live="polite"></div>
+          <ol class="blog-upload-progress" id="blogUploadProgress" aria-live="polite" hidden></ol>
 
-          <label>Video (optional)</label>
-          <div class="seg"><div class="seg-btn active" id="blogVidYt" onclick="blogSetVideoMode('yt')">YouTube Link</div><div class="seg-btn" id="blogVidUp" onclick="blogSetVideoMode('upload')">Upload File</div></div>
-          <div id="blogVideoYtWrap" style="margin-top:8px;"><input type="text" id="blogVideoUrl" placeholder="https://youtube.com/watch?v=..." oninput="blogUpdatePreview()"></div>
-          <div id="blogVideoUpWrap" style="display:none;margin-top:8px;">
-            <input type="file" id="blogVideoFile" accept="video/*" onchange="blogHandleVideoSelect(event)">
-            <div class="hint"><i class="fa-solid fa-triangle-exclamation"></i> Keep under 20 MB. Video and poster publish together with the post.</div>
-            <div class="photo-preview" id="blogVideoPreviewWrap" style="display:none;"><span style="font-size:12px;" id="blogVideoFileName"></span><button class="btn btn-outline btn-sm" onclick="blogClearVideo()">Remove</button></div>
-            <label for="blogPosterFile">Video poster image (optional)</label>
+          <label>Video <span class="blog-label-hint">Optional · one video per post</span></label>
+          <div class="seg blog-video-seg"><button type="button" class="seg-btn active" id="blogVidYt" onclick="blogSetVideoMode('yt')">YouTube link</button><button type="button" class="seg-btn" id="blogVidUp" onclick="blogSetVideoMode('upload')">Upload a video</button></div>
+          <div id="blogVideoYtWrap" class="blog-video-field"><label class="sr-only" for="blogVideoUrl">YouTube video URL</label><input type="url" id="blogVideoUrl" placeholder="https://youtube.com/watch?v=…" oninput="blogUpdatePreview()"></div>
+          <div id="blogVideoUpWrap" class="blog-video-field" style="display:none;">
+            <div class="blog-dropzone blog-video-dropzone" id="blogVideoDropZone">
+              <i class="fa-solid fa-film" aria-hidden="true"></i><strong>Drop one video here</strong><span>or choose a video file</span>
+              <input type="file" id="blogVideoFile" accept="video/*" onchange="blogHandleVideoSelect(event)">
+            </div>
+            <p class="blog-admin-help">Video files can be up to 20 MB. All compressed media together can be up to 24 MB.</p>
+            <div class="photo-preview" id="blogVideoPreviewWrap" style="display:none;"><span id="blogVideoFileName"></span><button type="button" class="btn btn-outline btn-sm" onclick="blogClearVideo()">Remove video</button></div>
+            <label for="blogPosterFile">Poster image <span class="blog-label-hint">Optional</span></label>
             <input type="file" id="blogPosterFile" accept="image/*" onchange="blogHandlePosterSelect(event)">
-            <div class="hint">A frame is generated from the video when supported. Choose an image to replace it.</div>
-            <div id="blogPosterStatus" class="hint" aria-live="polite"></div>
+            <p class="blog-admin-help">A preview frame is generated when the browser supports it. You can choose a different image.</p>
+            <div id="blogPosterStatus" class="blog-admin-help" aria-live="polite"></div>
           </div>
+        </div>
 
+        <aside class="blog-composer-preview">
           <div class="preview">
-            <div class="preview-tag"><i class="fa-solid fa-eye"></i> Preview</div>
-            <div id="blogPreviewBox" style="font-size:13px;color:var(--dim);">Start typing to preview...</div>
+            <div class="preview-tag"><i class="fa-solid fa-eye" aria-hidden="true"></i> Feed preview</div>
+            <div id="blogPreviewBox">Start writing to preview the post card.</div>
           </div>
-
-          <div class="btn-row">
-            <button class="btn btn-dark" id="blogPublishBtn" onclick="blogSubmitPost()"><i class="fa-solid fa-paper-plane"></i> <span id="blogPublishBtnText">Publish</span></button>
-          </div>
-          <div class="alert" id="blogPublishStatus"></div>
-        </div>
+          <div class="blog-compose-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>Posts are public as soon as they are published. Draft saving is not available in the current static publishing flow.</p></div>
+        </aside>
       </div>
 
-      <div class="subpanel" id="blogtab-posts">
-        <div class="panel">
-          <div class="panel-head">
-            <div><div class="panel-title">All Posts</div></div>
-            <button class="btn btn-outline btn-sm" onclick="blogLoadPostsList()"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
-          </div>
-          <div id="blogPostsList"><div class="item-empty">Connect first.</div></div>
-        </div>
+      <div class="blog-composer-footer">
+        <button type="button" class="btn btn-outline" onclick="blogCancelEdit()">Clear composer</button>
+        <button type="button" class="btn btn-dark" id="blogPublishBtn" onclick="blogSubmitPost()"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span id="blogPublishBtnText">Publish Post</span></button>
       </div>
-    </section>
+      <div class="alert" id="blogPublishStatus" role="status" aria-live="polite"></div>
+    </div>
+  </div>
 
-    <!-- ══════════════ LAB (lab.html) ══════════════ -->
-    <section class="page-section" id="sec-lab">
+  <div class="subpanel" id="blogtab-posts">
+    <div class="panel blog-posts-panel">
+      <div class="panel-head">
+        <div><div class="panel-title">All Posts</div><div class="panel-note">Published entries in blog.html</div></div>
+        <div class="blog-post-list-actions"><span class="blog-admin-count" id="blogAdminPostCount">Posts</span><button type="button" class="btn btn-outline btn-sm" onclick="blogLoadPostsList()"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Refresh</button><button type="button" class="btn btn-dark btn-sm" onclick="switchBlogTab('write')"><i class="fa-solid fa-plus" aria-hidden="true"></i> New Post</button></div>
+      </div>
+      <div class="blog-admin-toolbar">
+        <label class="sr-only" for="blogAdminSearch">Search posts</label><input id="blogAdminSearch" type="search" placeholder="Search posts…" autocomplete="off">
+        <label class="sr-only" for="blogAdminTopicFilter">Filter posts by topic</label><select id="blogAdminTopicFilter"><option value="">All topics</option></select>
+        <label class="sr-only" for="blogAdminStatusFilter">Filter posts by status</label><select id="blogAdminStatusFilter"><option value="">All statuses</option><option value="published">Published</option></select>
+      </div>
+      <div id="blogPostsList" class="blog-admin-post-list" aria-live="polite"><div class="item-empty">Connect in My Profile to load posts.</div></div>
+    </div>
+  </div>
+</section>
+<section class="page-section" id="sec-lab">
       <div class="page-head">
         <div class="page-title">Lab</div>
         <div class="page-sub">Edits lab.html directly.</div>
@@ -1285,6 +1306,6 @@ document.getElementById('confirmDeleteBtn').addEventListener('click', async func
 document.getElementById('gatePw').addEventListener('input',()=>document.getElementById('gateErr').classList.remove('show'));
 
 </script>
-<script src="assets/js/admin-blog-v3.js" defer></script>
+<script src="assets/js/admin-blog-v3.js?v=blog-admin-6" defer></script>
 </body>
 </html>

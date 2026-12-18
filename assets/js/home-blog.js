@@ -21,8 +21,15 @@
         const postDoc = new DOMParser().parseFromString(match[2], 'text/html');
         const article = postDoc.querySelector('article');
         const title = article?.querySelector('.article-h1, .article-h1-bn')?.textContent.trim();
-        if (article && title) posts.push({ id: match[1], article, title });
+        if (article && title) {
+          const publishedAt = article.dataset.publishedAt || '';
+          const dateLabel = article.querySelector('.article-date')?.textContent.trim() || '';
+          const dateTime = Date.parse(publishedAt) || Date.parse(dateLabel) || 0;
+          posts.push({ id: match[1], article, title, dateLabel, dateTime });
+        }
       }
+
+      posts.sort((a, b) => b.dateTime - a.dateTime);
 
       grid.replaceChildren();
       if (!posts.length) {
@@ -30,15 +37,17 @@
         return;
       }
 
-      posts.slice(0, 3).forEach(({ id, article, title }, index) => {
+      posts.slice(0, 3).forEach(({ id, article, title, dateLabel }, index) => {
         const card = make('a', `blog-card reveal vis${index ? ` d${index}` : ''}`);
         card.href = `blog.html#${encodeURIComponent(id)}`;
         const image = article.querySelector('.article-gallery img, .article-image img');
-        if (image?.getAttribute('src')) {
+        const video = article.querySelector('.article-video video');
+        const imageSrc = image?.getAttribute('src') || video?.getAttribute('poster') || '';
+        if (imageSrc) {
           const media = make('div', 'home-blog-media');
           const thumb = make('img');
-          thumb.src = image.getAttribute('src');
-          thumb.alt = image.getAttribute('alt') || title;
+          thumb.src = imageSrc;
+          thumb.alt = image?.getAttribute('alt') || `${title} video preview`;
           thumb.loading = 'lazy';
           media.append(thumb);
           card.append(media);
@@ -46,6 +55,12 @@
         const tag = article.querySelector('.article-tag')?.textContent.trim() || 'Reflection';
         card.append(make('div', 'blog-tag', tag));
         card.append(make('h3', 'blog-h', title));
+        if (dateLabel) {
+          const date = make('time', 'home-blog-date', dateLabel);
+          const rawDate = article.dataset.publishedAt;
+          if (rawDate && !Number.isNaN(Date.parse(rawDate))) date.dateTime = new Date(rawDate).toISOString();
+          card.append(date);
+        }
         const summary = Array.from(article.querySelectorAll('.article-p'))
           .map(paragraph => paragraph.textContent.trim())
           .find(Boolean);

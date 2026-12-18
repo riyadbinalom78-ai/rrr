@@ -2,7 +2,7 @@
   const state = {
     images: [], videoFile: null, videoPath: null, videoName: '',
     posterFile: null, posterPath: null, videoMode: 'yt',
-    originalDate: null, publishedAt: null
+    originalDate: null, publishedAt: null, adminPosts: []
   };
   const maxImages = 8;
   const mediaMax = 24 * 1024 * 1024;
@@ -13,6 +13,7 @@
     return el;
   };
   const byId = id => document.getElementById(id);
+  const node = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text) el.textContent = text; return el; };
   const newBtn = (text, className = 'btn btn-outline btn-sm') => {
     const b = document.createElement('button'); b.type = 'button'; b.className = className; b.textContent = text; return b;
   };
@@ -32,12 +33,18 @@
   const objectUrl = item => item.file ? (item.preview || (item.preview = URL.createObjectURL(item.file))) : safeMediaUrl(item.path);
 
   function cleanupImage(item) { if (item?.preview?.startsWith('blob:')) URL.revokeObjectURL(item.preview); }
+  function moveImage(from, to) {
+    if (to < 0 || to >= state.images.length || from === to) return;
+    const [image] = state.images.splice(from, 1);
+    state.images.splice(to, 0, image);
+    renderImageList(); blogUpdatePreview();
+  }
   function renderImageList() {
     const host = byId('blogImageList');
     if (!host) return;
     host.replaceChildren();
     state.images.forEach((item, index) => {
-      const row = document.createElement('div'); row.className = 'blog-media-item';
+      const row = document.createElement('div'); row.className = 'blog-media-item'; row.draggable = true; row.dataset.imageIndex = String(index);
       const img = document.createElement('img'); img.src = objectUrl(item) || ''; img.alt = item.alt || 'Image preview'; img.loading = 'lazy';
       const fields = document.createElement('div'); fields.className = 'blog-media-fields';
       const alt = document.createElement('input'); alt.type = 'text'; alt.maxLength = 180; alt.value = item.alt || ''; alt.placeholder = 'Describe the image (required)'; alt.setAttribute('aria-label', `Alt text for image ${index + 1}`);
@@ -47,16 +54,25 @@
       fields.append(alt, caption);
       const remove = newBtn('Remove'); remove.setAttribute('aria-label', `Remove image ${index + 1}`);
       remove.addEventListener('click', () => { cleanupImage(item); state.images.splice(index, 1); renderImageList(); blogUpdatePreview(); });
-      row.append(img, fields, remove); host.append(row);
+      const actions = document.createElement('div'); actions.className = 'blog-media-actions';
+      const up = newBtn('↑', 'btn-icon'); up.setAttribute('aria-label', `Move image ${index + 1} earlier`); up.disabled = index === 0; up.addEventListener('click', () => moveImage(index, index - 1));
+      const down = newBtn('↓', 'btn-icon'); down.setAttribute('aria-label', `Move image ${index + 1} later`); down.disabled = index === state.images.length - 1; down.addEventListener('click', () => moveImage(index, index + 1));
+      actions.append(up, down, remove);
+      row.addEventListener('dragstart', event => { event.dataTransfer.setData('text/plain', String(index)); row.classList.add('is-dragging'); });
+      row.addEventListener('dragend', () => row.classList.remove('is-dragging'));
+      row.addEventListener('dragover', event => { event.preventDefault(); row.classList.add('is-drop-target'); });
+      row.addEventListener('dragleave', () => row.classList.remove('is-drop-target'));
+      row.addEventListener('drop', event => { event.preventDefault(); row.classList.remove('is-drop-target'); const from = Number(event.dataTransfer.getData('text/plain')); if (Number.isInteger(from)) moveImage(from, index); });
+      row.append(img, fields, actions); host.append(row);
     });
   }
 
-  async function blogHandleImageSelect(event) {
-    const files = Array.from(event.target.files || []);
+  async function processImageFiles(files, input) {
+    files = Array.from(files || []).filter(file => file.type.startsWith('image/'));
     if (!files.length) return;
     if (state.images.length + files.length > maxImages) {
       setStatus(`A post can have up to ${maxImages} images. Remove an image or choose fewer files.`, 'alert-bad');
-      event.target.value = ''; return;
+      if (input) input.value = ''; return;
     }
     setStatus('Preparing images…');
     try {
@@ -67,7 +83,13 @@
       }
       renderImageList(); blogUpdatePreview(); setStatus('Images ready. Add descriptive alt text before publishing.', 'alert-ok');
     } catch (error) { setStatus(error.message || 'Could not prepare that image.', 'alert-bad'); }
-    finally { event.target.value = ''; }
+    finally { if (input) input.value = ''; }
+  }
+
+  async function blogHandleImageSelect(event) {
+    const files = Array.from(event.target.files || []);
+    if (files.some(file => !file.type.startsWith('image/'))) { setStatus('Choose image files for the photo area.', 'alert-bad'); event.target.value = ''; return; }
+    await processImageFiles(files, event.target);
   }
 
   function setVideoMode(mode) {
@@ -97,16 +119,27 @@
   }
 
   async function blogHandleVideoSelect(event) {
-    const file = event.target.files?.[0]; if (!file) return;
-    if (!file.type.startsWith('video/')) { setStatus('Choose a valid video file.', 'alert-bad'); event.target.value = ''; return; }
-    if (file.size > 20 * 1024 * 1024) { setStatus('Video must be 20 MB or smaller.', 'alert-bad'); event.target.value = ''; return; }
+    await processVideoFile(event.target.files?.[0], event.target);
+  }
+
+  async function processVideoFile(file, input) {
+    if (!file) return;
+    if (!file.type.startsWith('video/')) { setStatus('Choose a valid video file.', 'alert-bad'); if (input) input.value = ''; return; }
+    if (file.size > 20 * 1024 * 1024) { setStatus('Video must be 20 MB or smaller.', 'alert-bad'); if (input) input.value = ''; return; }
     state.videoFile = file; state.videoPath = null; state.videoName = file.name; state.posterPath = null; state.posterFile = null;
     byId('blogVideoFileName').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
     byId('blogVideoPreviewWrap').style.display = 'flex';
     setVideoMode('upload'); setPosterStatus('Generating poster frame…');
     state.posterFile = await createPosterFromVideo(file);
     setPosterStatus(state.posterFile ? 'Poster frame ready. Choose another image below to replace it.' : 'Choose a poster image below for the video preview.');
-    blogUpdatePreview(); event.target.value = '';
+    blogUpdatePreview(); if (input) input.value = '';
+  }
+
+  function installDropzone(id, accept, handler) {
+    const zone = byId(id); if (!zone) return;
+    for (const eventName of ['dragenter', 'dragover']) zone.addEventListener(eventName, event => { event.preventDefault(); zone.classList.add('is-dragover'); });
+    for (const eventName of ['dragleave', 'dragend']) zone.addEventListener(eventName, event => { if (!event.relatedTarget || !zone.contains(event.relatedTarget)) zone.classList.remove('is-dragover'); });
+    zone.addEventListener('drop', event => { event.preventDefault(); zone.classList.remove('is-dragover'); const files = Array.from(event.dataTransfer?.files || []); if (accept === 'image') handler(files, byId('blogImageFile')); else handler(files[0], byId('blogVideoFile')); });
   }
 
   async function blogHandlePosterSelect(event) {
@@ -230,7 +263,10 @@ ${pHtml}${quoteHtml}
       const body = item.encoding === 'base64'
         ? { content: item.content, encoding: 'base64' }
         : { content: item.content, encoding: 'utf-8' };
-      const blob = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs`, { method: 'POST', body: JSON.stringify(body) }, 90000);
+      if (item.onStart) item.onStart();
+      let blob;
+      try { blob = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs`, { method: 'POST', body: JSON.stringify(body) }, 90000); }
+      catch (error) { if (item.onError) item.onError(); throw error; }
       treeItems.push({ path: item.path, mode: '100644', type: 'blob', sha: blob.sha });
       if (item.onProgress) item.onProgress();
     }
@@ -244,10 +280,21 @@ ${pHtml}${quoteHtml}
     return new Promise(async (resolve, reject) => {
       try {
         const base64 = await readFileAsBase64(fileToBlob(blob));
-        updates.push({ path, content: base64, encoding: 'base64', onProgress: index ? () => setStatus(`Publishing media ${index + 1} of ${total}…`) : null });
+        const label = path.split('/').pop();
+        updates.push({ path, content: base64, encoding: 'base64', onStart: () => updateUploadProgress(label, 'Uploading'), onProgress: () => updateUploadProgress(label, 'Uploaded'), onError: () => updateUploadProgress(label, 'Failed') });
         resolve(path);
       } catch (error) { reject(error); }
     });
+  }
+
+  function updateUploadProgress(name, status) {
+    const host = byId('blogUploadProgress'); if (!host) return;
+    host.hidden = false;
+    let item = Array.from(host.children).find(row => row.dataset.name === name);
+    if (!item) { item = document.createElement('li'); item.dataset.name = name; const label = document.createElement('span'); label.textContent = name; const stateLabel = document.createElement('span'); stateLabel.className = 'blog-upload-state'; item.append(label, stateLabel); host.append(item); }
+    item.querySelector('.blog-upload-state').textContent = status;
+    item.classList.toggle('is-complete', status === 'Uploaded');
+    item.classList.toggle('is-failed', status === 'Failed');
   }
 
   function extractPostMedia(article) {
@@ -336,6 +383,7 @@ ${pHtml}${quoteHtml}
     if (assetsSize > mediaMax) { setStatus('Compressed media for one post must total 24 MB or less.', 'alert-bad'); return; }
 
     const button = byId('blogPublishBtn'); button.disabled = true;
+    const progress = byId('blogUploadProgress'); if (progress) { progress.replaceChildren(); progress.hidden = true; }
     const editingId = editing ? blogEditingId : null;
     const id = editingId || `post-${Date.now()}`;
     const titleForMessage = title;
@@ -451,6 +499,31 @@ ${pHtml}${quoteHtml}
     finally { button.disabled = false; button.innerHTML = 'Delete'; }
   }
 
+  function renderAdminPosts() {
+    const list = byId('blogPostsList'); if (!list) return;
+    const query = (byId('blogAdminSearch')?.value || '').trim().toLocaleLowerCase();
+    const topic = byId('blogAdminTopicFilter')?.value || '';
+    const status = byId('blogAdminStatusFilter')?.value || '';
+    const rows = state.adminPosts.filter(post => (!query || `${post.title} ${post.tag} ${post.text}`.toLocaleLowerCase().includes(query)) && (!topic || post.tag === topic) && (!status || status === 'published'));
+    const count = byId('blogAdminPostCount'); if (count) count.textContent = `${rows.length} ${rows.length === 1 ? 'post' : 'posts'}`;
+    list.replaceChildren();
+    if (!rows.length) { list.append(node('div', 'item-empty', state.adminPosts.length ? 'No posts match these filters.' : 'No posts yet. Publish the first reflection from the Compose tab.')); return; }
+    for (const post of rows) {
+      const row = node('article', 'blog-admin-post-row');
+      if (post.thumb) { const img = document.createElement('img'); img.className = 'blog-admin-post-thumb'; img.src = post.thumb; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); row.append(img); }
+      const body = node('div', 'blog-admin-post-body');
+      const title = node('h3', 'blog-admin-post-title', post.title);
+      const meta = node('p', 'blog-admin-post-meta', `${post.tag} · ${post.date || 'Date not set'} · ${post.mediaCount ? `${post.mediaCount} media item${post.mediaCount === 1 ? '' : 's'} · ` : ''}`);
+      const badge = node('span', 'blog-admin-status', 'Published'); meta.append(badge);
+      const excerpt = node('p', 'blog-admin-post-excerpt', post.text);
+      body.append(title, meta, excerpt);
+      const actions = node('div', 'blog-admin-row-actions');
+      const edit = newBtn('Edit', 'btn btn-outline btn-sm'); edit.dataset.baction = 'edit'; edit.dataset.bid = post.id; edit.setAttribute('aria-label', `Edit ${post.title}`); edit.append(icon('fa-pen'));
+      const remove = newBtn('Delete', 'btn-icon danger'); remove.title = `Delete ${post.title}`; remove.setAttribute('aria-label', `Delete ${post.title}`); remove.dataset.baction = 'delete'; remove.dataset.bid = post.id; remove.dataset.btitle = post.title; remove.append(icon('fa-trash'));
+      actions.append(edit, remove); row.append(body, actions); list.append(row);
+    }
+  }
+
   async function loadPostsList() {
     const list = byId('blogPostsList'); if (!list) return;
     if (!localStorage.getItem('gh_token')) { list.textContent = 'Connect in My Profile to load and edit posts.'; return; }
@@ -465,13 +538,15 @@ ${pHtml}${quoteHtml}
         const tag=article.querySelector('.article-tag')?.textContent.trim()||'Reflection';
         const date=article.querySelector('.article-date')?.textContent.trim()||'';
         const id=match[1];
-        const row=node('div','item-row'); const head=node('div','item-row-head');
-        const name=node('div','item-row-title',title); const actions=node('div','item-row-actions');
-        const edit=newBtn('Edit','btn-icon'); edit.title=`Edit ${title}`; edit.dataset.baction='edit'; edit.dataset.bid=id; edit.append(icon('fa-pen'));
-        const remove=newBtn('Delete','btn-icon danger'); remove.title=`Delete ${title}`; remove.setAttribute('aria-label',`Delete ${title}`); remove.dataset.baction='delete'; remove.dataset.bid=id; remove.dataset.btitle=title; remove.append(icon('fa-trash'));
-        actions.append(edit,remove); head.append(name,actions); const meta=node('div','blog-admin-meta',`${tag}${date?` · ${date}`:''}`); row.append(head,meta); rows.push(row);
+        const image = article.querySelector('.article-image img,.article-gallery img');
+        const video = article.querySelector('.article-video video');
+        const text = Array.from(article.querySelectorAll('.article-p')).map(p => p.textContent.trim()).join(' ');
+        rows.push({ id, title, tag, date, text, thumb: image?.getAttribute('src') || video?.getAttribute('poster') || '', mediaCount: article.querySelectorAll('.article-image img,.article-gallery img,.article-video video,.article-video iframe').length });
       }
-      list.replaceChildren(...(rows.length?rows:[node('div','item-empty','No posts yet. Publish the first reflection from the Write tab.') ]));
+      state.adminPosts = rows;
+      const select = byId('blogAdminTopicFilter');
+      if (select) { const selected = select.value; select.replaceChildren(new Option('All topics', '')); Array.from(new Set(rows.map(post => post.tag))).sort((a,b) => a.localeCompare(b)).forEach(tag => select.add(new Option(tag, tag))); select.value = rows.some(post => post.tag === selected) ? selected : ''; }
+      renderAdminPosts();
     } catch(error) { list.replaceChildren(node('div','item-empty',`Posts could not be loaded. ${error.message}`)); }
   }
 
@@ -494,7 +569,7 @@ ${pHtml}${quoteHtml}
       state.videoMode=media.videoPath?'upload':'yt'; state.videoFile=null; state.posterFile=null;
       if(byId('blogTitle'))byId('blogTitle').value=heading?.textContent.trim()||'';
       if(byId('blogTag'))byId('blogTag').value=tag;
-      if(byId('blogContent'))byId('blogContent').value=paragraphs.join('\n\n');
+      if(byId('blogContent')) { byId('blogContent').value=paragraphs.join('\n\n'); autoGrowContent(); }
       if(byId('blogQuote'))byId('blogQuote').value=quote;
       if(byId('blogVideoUrl'))byId('blogVideoUrl').value=media.youtube;
       if(byId('blogVideoFileName'))byId('blogVideoFileName').textContent=media.videoPath?`Existing video · ${media.videoPath.split('/').pop()}`:'';
@@ -526,5 +601,15 @@ ${pHtml}${quoteHtml}
   window.blogStartEditPost=startEdit;
   window.blogV3HandleDelete=handleDelete;
 
+  function autoGrowContent() { const field = byId('blogContent'); if (!field) return; field.style.height = 'auto'; field.style.height = `${field.scrollHeight}px`; }
+  byId('blogContent')?.addEventListener('input', autoGrowContent);
+  byId('blogAdminSearch')?.addEventListener('input', renderAdminPosts);
+  byId('blogAdminTopicFilter')?.addEventListener('change', renderAdminPosts);
+  byId('blogAdminStatusFilter')?.addEventListener('change', renderAdminPosts);
+  byId('blogImageDropZone')?.addEventListener('click', event => { if (event.target !== byId('blogImageFile')) byId('blogImageFile')?.click(); });
+  byId('blogVideoDropZone')?.addEventListener('click', event => { if (event.target !== byId('blogVideoFile')) byId('blogVideoFile')?.click(); });
+  installDropzone('blogImageDropZone', 'image', processImageFiles);
+  installDropzone('blogVideoDropZone', 'video', processVideoFile);
+  window.addEventListener('load', autoGrowContent, { once: true });
   renderImageList();
 })();

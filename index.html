@@ -268,11 +268,6 @@ img{display:block;max-width:100%;}
   width:600px;height:600px;
   background:radial-gradient(circle,rgba(200,150,60,0.04) 0%,transparent 65%);
   pointer-events:none;z-index:0;
-  animation:glow 8s ease-in-out infinite alternate;
-}
-@keyframes glow{
-  from{opacity:.5;transform:translate(0,0) scale(1);}
-  to{opacity:1;transform:translate(30px,20px) scale(1.05);}
 }
 
 /* Left text */
@@ -401,37 +396,12 @@ img{display:block;max-width:100%;}
 .hero-img{
   position:relative;overflow:hidden;
   background:var(--bg2);
-  opacity:0;
-  animation:imgReveal 1s cubic-bezier(.65,0,.35,1) .2s forwards;
-}
-@keyframes imgReveal{
-  from{opacity:0;clip-path:inset(0 0 0 100%);}
-  to{opacity:1;clip-path:inset(0 0 0 0%);}
 }
 .hero-img img{
   width:100%;height:100%;
   object-fit:cover;object-position:center top;
-  display:block;transition:transform .7s ease;
+  display:block;
 }
-.hero-img:hover img{transform:scale(1.04);}
-
-/* Gradient overlays on image */
-.hero-img-ov{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(to right, rgba(10,9,8,.55) 0%, rgba(10,9,8,.1) 22%, transparent 40%),
-    linear-gradient(to top, rgba(10,9,8,.6) 0%, rgba(10,9,8,.08) 18%, transparent 36%);
-  pointer-events:none;z-index:1;
-}
-
-/* corner mark on image — replaces the old nametag pill */
-.img-corner{
-  position:absolute;top:24px;right:24px;z-index:2;
-  width:46px;height:46px;
-  display:grid;place-items:center;
-  opacity:0;animation:fadeUp .8s ease .9s forwards;
-}
-.img-corner svg{width:100%;height:100%;}
 
 /* ══════════════════════════════════════
    SECTIONS
@@ -808,9 +778,9 @@ img{display:block;max-width:100%;}
   .intro-mark{width:118px;height:118px;}
 }
 </style>
-<link rel="stylesheet" href="assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=theme-toggle-7">
 <script src="assets/js/theme-boot.js"></script>
-<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/theme.js?v=theme-toggle-2" defer></script>
 <script src="assets/js/nav-accessibility.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
@@ -938,16 +908,7 @@ img{display:block;max-width:100%;}
   <!-- Optional Three.js curiosity constellation; the portrait and text remain the fallback. -->
   <div class="hero-img">
     <div class="curiosity-scene" id="curiosityScene" aria-hidden="true"><canvas></canvas></div>
-    <div class="orbit-caption" aria-hidden="true"><span>Faith</span><span>Science</span><span>Stories</span><span>Web</span></div>
     <img src="riyad.jpg" alt="Portrait of Riyad Bin Alom outdoors, with his face centered and clearly visible." loading="eager" fetchpriority="high">
-    <div class="hero-photo-note">Student · Bangladesh</div>
-    <div class="hero-img-ov"></div>
-    <div class="img-corner">
-      <svg viewBox="0 0 100 100">
-        <polygon points="50,6 89,28 89,72 50,94 11,72 11,28" fill="rgba(10,9,8,0.55)" stroke="var(--gold)" stroke-width="2"/>
-        <text x="50" y="58" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="34" fill="#e8b84b">R</text>
-      </svg>
-    </div>
   </div>
 </section>
 
@@ -1074,9 +1035,10 @@ img{display:block;max-width:100%;}
 <!-- ════════ BLOG ════════ -->
 <section class="section">
   <div class="wrap">
-    <div class="sec-eye reveal">From the Blog</div>
-    <h2 class="sec-h2 reveal d1">Recent Reflections</h2>
-    <p class="sec-p reveal d2">New writing, projects, and ideas from my desk.</p>
+    <div class="home-blog-heading">
+      <div><div class="sec-eye reveal">From the Blog</div><h2 class="sec-h2 reveal d1">Recent Reflections</h2><p class="sec-p reveal d2">New writing, projects, and ideas from my desk.</p></div>
+      <a class="home-blog-all" href="blog.html">View all reflections <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
 
     <div class="blog-grid" id="homeBlogGrid" aria-live="polite"><p class="home-blog-empty">Loading recent posts…</p></div>
     <!-- Posts are rendered from the published articles in blog.html. -->
@@ -1220,7 +1182,7 @@ secretCopy.addEventListener('click', () => {
   }
 });
 </script>
-<script src="assets/js/home-blog.js" defer></script>
+<script src="assets/js/home-blog.js?v=home-blog-3" defer></script>
 
 <script src="assets/js/social-links.js" defer></script>
 <script type="module" src="assets/js/curiosity-scene.js"></script>

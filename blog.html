@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Blog — Riyad Bin Alom</title>
+<title>Riyad Bin Alom — Welcome to My World</title>
 <meta name="description" content="Reflections and essays by Riyad Bin Alom in English and Bengali.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -230,9 +230,9 @@ a{color:inherit;text-decoration:none;}
 @media(max-width:840px){.wrap{padding:0 20px;}.nav-inner{padding:0 20px;}.nav-links{display:none;}.nav-ham{display:grid;place-items:center;}}
 @media(max-width:400px){.nav-name{font-size:14.5px;}.nav-brand{gap:10px;}}
 </style>
-<link rel="stylesheet" href="assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=theme-toggle-7">
 <script src="assets/js/theme-boot.js"></script>
-<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/theme.js?v=theme-toggle-2" defer></script>
 <script src="assets/js/nav-accessibility.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
@@ -267,95 +267,84 @@ a{color:inherit;text-decoration:none;}
   <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
 </div>
 
-<div class="wrap">
-  <section class="page-hero">
-    <div class="page-eyebrow reveal">Reflections</div>
-    <h1 class="page-h1 reveal reveal-d1">The Blog</h1>
-    <p class="page-sub reveal reveal-d1">Essays and reflections in English and Bengali, written from a student’s desk in Bangladesh.</p>
-  </section>
+<div class="blog-wrap">
+  <header class="blog-profile-card">
+    <div class="blog-cover" aria-hidden="true"><span class="blog-cover-kicker">REFLECTIONS · BANGLADESH</span><span class="blog-cover-orbit blog-cover-orbit-one"></span><span class="blog-cover-orbit blog-cover-orbit-two"></span></div>
+    <div class="blog-profile-row">
+      <div class="blog-avatar blog-avatar-large" aria-label="Portrait of Riyad Bin Alom"><img src="riyad_blog.jpg" alt="Portrait of Riyad Bin Alom" fetchpriority="high" decoding="async"></div>
+      <div class="blog-profile-copy">
+        <p class="blog-profile-eyebrow">WELCOME TO MY WORLD</p>
+        <h1>Riyad Bin Alom</h1>
+        <p class="blog-profile-role">Thinking. Growing. Improving.</p>
+        <p class="blog-profile-intro">A personal space for reflections on faith, science, stories, and the web.</p>
+        <nav class="blog-social-links" aria-label="Riyad’s social links">
+          <a href="https://www.facebook.com/share/184vgdmKC6/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://x.com/Riyad_Bin_Alom" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/riyadbinal0m" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@3RiyadBinalom" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+        </nav>
+      </div>
+    </div>
+    <div class="blog-tabs" role="tablist" aria-label="Blog content">
+      <button class="blog-tab is-active" id="blogPostsTab" type="button" role="tab" aria-selected="true" aria-controls="blogPostsPanel" data-blog-view="posts">Posts</button>
+      <button class="blog-tab" id="blogMediaTab" type="button" role="tab" aria-selected="false" aria-controls="blogMediaPanel" data-blog-view="media" hidden>Media</button>
+    </div>
+  </header>
 
-  <div class="blog-layout">
-
-    <!-- ARTICLES -->
-    <main>
-
-      <section class="blog-feed-tools" role="search" aria-label="Search the writing archive">
-        <label class="blog-search-label" for="blogSearch">Find a reflection</label>
-        <div class="blog-search-row">
-          <input id="blogSearch" type="search" autocomplete="off" placeholder="Search titles, topics, or words…">
-          <button class="blog-search-clear" id="blogSearchClear" type="button" aria-label="Clear search">Clear</button>
+  <div class="blog-network">
+    <main class="blog-feed-column">
+      <section class="blog-view is-active" id="blogPostsPanel" role="tabpanel" aria-labelledby="blogPostsTab">
+        <section class="blog-feed-tools" role="search" aria-label="Search the writing archive">
+          <label class="sr-only" for="blogSearch">Search reflections</label>
+          <div class="blog-search-row">
+            <input id="blogSearch" type="search" autocomplete="off" placeholder="Search reflections…">
+            <button class="blog-search-clear" id="blogSearchClear" type="button">Clear</button>
+          </div>
+          <div class="blog-filter-row" id="blogTagFilters" aria-label="Filter by topic"></div>
+          <p class="blog-results" id="blogResults" aria-live="polite"></p>
+        </section>
+        <div class="blog-post-list" id="blogPostList">
+          <!-- ADMIN:INSERT-AFTER -->
+          <section class="blog-empty-state" id="blogEmptyState" aria-live="polite" aria-labelledby="blogEmptyTitle">
+            <div class="blog-empty-mark" aria-hidden="true">R</div>
+            <p class="blog-profile-eyebrow">A quiet page</p>
+            <h2 id="blogEmptyTitle">The notebook is open.</h2>
+            <p>New reflections will appear here in English or Bengali when they’re ready.</p>
+            <a href="contact.html" class="blog-contact-link">Get in touch <span aria-hidden="true">↗</span></a>
+          </section>
         </div>
-        <div class="blog-filter-row" id="blogTagFilters" aria-label="Filter by topic"></div>
-        <p class="blog-results" id="blogResults" aria-live="polite"></p>
+        <div class="blog-load-more-wrap"><button class="blog-load-more" id="blogLoadMore" type="button" hidden>Show more reflections</button></div>
       </section>
 
-<!-- ADMIN:INSERT-AFTER -->
-
-      <section class="blog-empty-state" id="blogEmptyState" aria-live="polite" aria-labelledby="blogEmptyTitle">
-        <div class="page-eyebrow">A quiet page</div>
-        <h2 id="blogEmptyTitle" class="sec-h2">New reflections are on the way.</h2>
-        <p>The notebook is open. When a new piece is ready, it will appear here in English or Bengali.</p>
-        <a href="contact.html" class="btn-ghost"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
+      <section class="blog-view" id="blogMediaPanel" role="tabpanel" aria-labelledby="blogMediaTab" hidden>
+        <div class="blog-media-heading"><div><p class="blog-profile-eyebrow">A visual archive</p><h2>Media</h2></div><p id="blogMediaCount"></p></div>
+        <div class="blog-gallery-grid" id="blogMediaGrid"></div>
       </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </main>
 
-    <!-- SIDEBAR -->
-    <aside class="blog-sidebar reveal reveal-d1">
-      <div class="sidebar-card">
-        <div class="sidebar-title"><i class="fa-solid fa-tags"></i> Topics</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Faith</span>
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Society</span>
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Identity</span>
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Solitude</span>
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Reflection</span>
-          <span style="font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">বাংলা</span>
-        </div>
-      </div>
-
-      <div class="sidebar-card">
-        <div class="sidebar-title"><i class="fa-solid fa-quote-left"></i> Quote</div>
-        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--muted);line-height:1.7;">
-          "Be in this world as if you were a stranger or a traveler."
-        </p>
-      </div>
+    <aside class="blog-sidebar" aria-label="About this notebook">
+      <section class="blog-side-card blog-pinned-note">
+        <p class="blog-side-label"><span aria-hidden="true">✦</span> Pinned note</p>
+        <p>A place for thoughts on faith, science, writing, and the things I’m learning on the web.</p>
+        <span class="blog-note-signature">Riyad</span>
+      </section>
+      <section class="blog-side-card blog-side-media" id="blogSideMedia" hidden>
+        <div class="blog-side-heading"><h2>Photos</h2><button class="blog-text-button" id="blogSeeMedia" type="button">View all <span aria-hidden="true">→</span></button></div>
+        <div class="blog-side-thumbs" id="blogSideThumbs"></div>
+      </section>
+      <section class="blog-side-card blog-side-archive" id="blogSideArchive" hidden>
+        <h2>Archive</h2><div id="blogArchiveList"></div>
+      </section>
+      <p class="blog-side-footnote">A read-only space for reflections. No likes, comments, or sharing counters.</p>
     </aside>
-
   </div>
-  <div class="blog-load-more-wrap"><button class="btn-ghost" id="blogLoadMore" type="button" hidden>Show more reflections</button></div>
 </div>
 
-<dialog class="blog-lightbox" id="blogLightbox" aria-label="Image viewer">
-  <button class="blog-lightbox-close" id="blogLightboxClose" type="button" aria-label="Close image viewer">×</button>
-  <img id="blogLightboxImage" alt="">
-  <p id="blogLightboxCaption"></p>
+<dialog class="blog-lightbox" id="blogLightbox" aria-label="Photo viewer">
+  <button class="blog-lightbox-close" id="blogLightboxClose" type="button" aria-label="Close photo viewer">×</button>
+  <button class="blog-lightbox-nav blog-lightbox-prev" id="blogLightboxPrev" type="button" aria-label="Previous image">‹</button>
+  <figure><img id="blogLightboxImage" alt=""><figcaption id="blogLightboxCaption"></figcaption></figure>
+  <button class="blog-lightbox-nav blog-lightbox-next" id="blogLightboxNext" type="button" aria-label="Next image">›</button>
 </dialog>
 
 <footer class="footer">
@@ -384,7 +373,7 @@ mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.07});
 document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
 </script>
-<script src="assets/js/blog-empty.js" defer></script>
-<script src="assets/js/blog-feed.js" defer></script>
+<script src="assets/js/blog-empty.js?v=blog-feed-4" defer></script>
+<script src="assets/js/blog-feed.js?v=blog-feed-5" defer></script>
 </body>
 </html>

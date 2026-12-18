@@ -3,7 +3,7 @@
   const host = document.getElementById('curiosityScene');
   if (!canvas || !host) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lowPower = matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData;
+  const lowPower = matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData;
   if (reduced || lowPower || !('WebGLRenderingContext' in window)) return;
 
   let renderer, frame = 0, observer, pointerX = 0, pointerY = 0;

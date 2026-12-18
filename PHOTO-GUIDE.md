@@ -20,4 +20,4 @@ The current home portrait is `riyad.jpg` (1050 × 1400 px). Its vertical composi
 
 ## Face-safe behavior
 
-The home image uses `object-fit: contain` and centered positioning within the portrait frame, rather than filling the frame by cropping. On mobile it remains a tall image above the introduction. Keep the supplied alt text descriptive and update it if the photo changes context; do not rely on a caption embedded in the image.
+The home image uses a modestly rounded rectangular frame. On mobile it fills a shorter portrait-first panel with `object-fit: cover` and an upper-centered crop so the face remains clear; check hair and chin framing at narrow widths if the image is replaced. Keep the supplied alt text descriptive and update it if the photo changes context; do not rely on a caption embedded in the image.

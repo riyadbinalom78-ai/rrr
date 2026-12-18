@@ -1,5 +1,5 @@
 (() => {
-  const main = document.querySelector('.blog-layout main');
+  const main = document.getElementById('blogPostList');
   const empty = document.getElementById('blogEmptyState');
   if (!main || !empty) return;
   const posts = main.querySelectorAll('article.article');
