@@ -70,11 +70,14 @@
     avatar.dataset.blogAvatar = '';
     avatar.setAttribute('aria-label', 'Portrait of Riyad Bin Alom');
     const image = node('img');
-    image.src = 'riyad_blog.jpg';
+    image.src = 'riyad_blog.webp';
     image.alt = 'Portrait of Riyad Bin Alom';
     image.loading = sizeClass === 'blog-avatar-large' ? 'eager' : 'lazy';
     image.decoding = 'async';
-    image.onerror = () => { image.remove(); avatar.append(node('span', 'blog-avatar-fallback', 'R')); };
+    image.onerror = () => {
+      if (!image.dataset.jpegFallback) { image.dataset.jpegFallback = 'true'; image.src = 'riyad_blog.jpg'; return; }
+      image.remove(); avatar.append(node('span', 'blog-avatar-fallback', 'R'));
+    };
     avatar.append(image);
     host.append(avatar);
     return avatar;
@@ -198,17 +201,7 @@
       body.append(child);
     });
     linkify(body);
-    body.querySelectorAll('video').forEach(video => { video.preload = 'none'; video.removeAttribute('autoplay'); });
-    body.querySelectorAll('iframe[src*="youtube"],iframe[src*="youtu.be"]').forEach(frame => {
-      try {
-        const url = new URL(frame.src, location.href);
-        url.searchParams.set('enablejsapi', '1');
-        url.searchParams.set('origin', location.origin);
-        frame.src = url.href;
-      } catch (_) {}
-    });
-
-    const articleHasMedia = body.querySelector('img,video,iframe');
+    const articleHasMedia = body.querySelector('img');
     const expandable = fullText.length > 290 || !!articleHasMedia || body.children.length > 1;
     const actions = node('div', 'feed-actions');
     if (expandable) {
@@ -222,7 +215,6 @@
         more.setAttribute('aria-expanded', String(open));
         more.firstChild.textContent = open ? 'See less' : 'See more';
         more.lastChild.textContent = open ? '−' : '＋';
-        if (!open) body.querySelectorAll('video').forEach(video => { video.pause(); video.preload = 'none'; });
       });
       actions.append(more);
     }
@@ -400,18 +392,6 @@
     if (!['Enter', ' '].includes(event.key) || !event.target.matches('[data-blog-media-index]')) return;
     event.preventDefault(); openLightbox(Number(event.target.dataset.blogMediaIndex), event.target);
   });
-  list.addEventListener('play', event => {
-    if (event.target?.tagName !== 'VIDEO') return;
-    list.querySelectorAll('video').forEach(video => { if (video !== event.target) video.pause(); });
-  }, true);
-  list.addEventListener('pointerdown', event => {
-    const activeFrame = event.target.closest?.('.article-video iframe');
-    if (!activeFrame) return;
-    list.querySelectorAll('video').forEach(video => video.pause());
-    list.querySelectorAll('.article-video iframe').forEach(frame => {
-      if (frame !== activeFrame) frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
-    });
-  }, true);
   controls.prev?.addEventListener('click', () => setLightbox(lightboxIndex - 1));
   controls.next?.addEventListener('click', () => setLightbox(lightboxIndex + 1));
   controls.dialogClose?.addEventListener('click', closeLightbox);

@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Admin · Riyad Bin Alom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
@@ -26,7 +28,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 .modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,17,22,.48);align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}.modal-overlay.show{display:flex}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);max-height:min(88vh,720px);overflow:auto}.modal-icon{width:40px;height:40px;border-radius:11px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-size:15px;margin-bottom:12px}.modal-title{font-size:14.5px;font-weight:800;margin-bottom:6px}.modal-text{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:18px}.modal-text strong{color:var(--text)}.modal-btns{display:flex;gap:8px}.modal-btns .btn{flex:1}
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-two{grid-template-columns:1fr}}@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 80px}.topbar-inner{padding:0 14px}.topbar-meta{gap:5px}.section-tag{display:none}.page-title{font-size:23px}.dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:14px}.stat-value{font-size:20px}.profile-hero{align-items:flex-start;flex-direction:column}.profile-status{align-self:flex-start}.quick-actions{grid-template-columns:1fr}.row-inline{flex-wrap:wrap}}@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr}.gate-card{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="assets/css/portfolio.css?v=theme-toggle-7">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=perf-8">
 <script src="assets/js/theme-boot.js"></script>
 <script src="assets/js/theme.js?v=theme-toggle-2" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -259,21 +261,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
           <div class="blog-media-list" id="blogImageList" aria-live="polite"></div>
           <ol class="blog-upload-progress" id="blogUploadProgress" aria-live="polite" hidden></ol>
 
-          <label>Video <span class="blog-label-hint">Optional · one video per post</span></label>
-          <div class="seg blog-video-seg"><button type="button" class="seg-btn active" id="blogVidYt" onclick="blogSetVideoMode('yt')">YouTube link</button><button type="button" class="seg-btn" id="blogVidUp" onclick="blogSetVideoMode('upload')">Upload a video</button></div>
-          <div id="blogVideoYtWrap" class="blog-video-field"><label class="sr-only" for="blogVideoUrl">YouTube video URL</label><input type="url" id="blogVideoUrl" placeholder="https://youtube.com/watch?v=…" oninput="blogUpdatePreview()"></div>
-          <div id="blogVideoUpWrap" class="blog-video-field" style="display:none;">
-            <div class="blog-dropzone blog-video-dropzone" id="blogVideoDropZone">
-              <i class="fa-solid fa-film" aria-hidden="true"></i><strong>Drop one video here</strong><span>or choose a video file</span>
-              <input type="file" id="blogVideoFile" accept="video/*" onchange="blogHandleVideoSelect(event)">
-            </div>
-            <p class="blog-admin-help">Video files can be up to 20 MB. All compressed media together can be up to 24 MB.</p>
-            <div class="photo-preview" id="blogVideoPreviewWrap" style="display:none;"><span id="blogVideoFileName"></span><button type="button" class="btn btn-outline btn-sm" onclick="blogClearVideo()">Remove video</button></div>
-            <label for="blogPosterFile">Poster image <span class="blog-label-hint">Optional</span></label>
-            <input type="file" id="blogPosterFile" accept="image/*" onchange="blogHandlePosterSelect(event)">
-            <p class="blog-admin-help">A preview frame is generated when the browser supports it. You can choose a different image.</p>
-            <div id="blogPosterStatus" class="blog-admin-help" aria-live="polite"></div>
-          </div>
+          <p class="blog-admin-help">Posts can contain static writing and up to eight compressed photos, each with descriptive alt text.</p>
         </div>
 
         <aside class="blog-composer-preview">
@@ -347,7 +335,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
         </div>
       </details>
 
-      <details class="mini"><summary>Coming Soon Tags <i class="fa-solid fa-chevron-down chev"></i></summary>
+      <details class="mini"><summary>Next Projects <i class="fa-solid fa-chevron-down chev"></i></summary>
         <div class="mini-body">
           <div class="chip-list" id="comingSoonChips"></div>
           <div class="row-inline" style="margin-top:10px;">
@@ -417,8 +405,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 <div class="modal-overlay" id="siteModal">
   <div class="modal-box" style="max-width:420px;text-align:left;">
     <div class="modal-title" id="siteModalTitle" style="margin-bottom:14px;">Add Site</div>
-    <label>Emoji</label><input type="text" id="siteEmoji" placeholder="🌙" maxlength="4">
-    <label>Tag</label><input type="text" id="siteTag" placeholder="Featured Project">
+    <label>Project label</label><input type="text" id="siteTag" placeholder="Featured Project">
     <label>Title</label><input type="text" id="siteTitle">
     <label>Description</label><textarea id="siteDesc"></textarea>
     <label>URL</label><input type="text" id="siteUrl" placeholder="https://...">
@@ -567,7 +554,6 @@ function htmlToText(html){
   return (div.textContent || '').trim();
 }
 function validateUrl(value,{allowRelative=false}={}){const v=String(value||'').trim();if(!v)return true;if(allowRelative&&(/^\/(?!\/)/.test(v)||/^[\w.-]+\//.test(v)))return true;try{const u=new URL(v);return u.protocol==='http:'||u.protocol==='https:'}catch{return false}}
-function normalizeYoutubeUrl(value){const v=String(value||'').trim();if(!v)return '';if(!extractYouTubeId(v))throw new Error('Enter a valid YouTube URL.');return v}
 function textToHtml(raw){
   let escaped = escapeHtml(raw.trim());
   escaped = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -598,6 +584,8 @@ async function previewPhoto(event, wrapId){
       const wrap = document.getElementById(wrapId);
       wrap.style.display = 'flex';
       wrap.querySelector('img').src = e.target.result;
+      if (compressed.size > 500 * 1024) showAlert(statusId, 'Prepared image is still larger than 500 KB. A tighter crop or smaller source photo will load faster.', 'alert-info');
+      else showAlert(statusId, 'Photo prepared for upload.', 'alert-ok');
     };
     reader.readAsDataURL(compressed);
   } catch(err){
@@ -837,7 +825,7 @@ function renderLabSites(){
   host.innerHTML = labSitesData.map(site => `
     <div class="item-row">
       <div class="item-row-head">
-        <div class="item-row-title">${escapeHtml(site.emoji||'')} ${escapeHtml(site.title||'(untitled)')}</div>
+        <div class="item-row-title">${escapeHtml(site.title||'(untitled)')}</div>
         <div class="item-row-actions">
           <button class="btn-icon" onclick="labOpenSiteForm('${site.id}')" title="Edit"><i class="fa-solid fa-pen"></i></button>
           <button class="btn-icon danger" onclick="labRemoveSite('${site.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
@@ -849,9 +837,8 @@ function renderLabSites(){
 
 function labOpenSiteForm(id){
   editingSiteId = id;
-  const site = id ? labSitesData.find(s => s.id === id) : { emoji:'', tag:'', title:'', desc:'', url:'' };
+  const site = id ? labSitesData.find(s => s.id === id) : { tag:'', title:'', desc:'', url:'' };
   document.getElementById('siteModalTitle').textContent = id ? 'Edit Site' : 'Add Site';
-  document.getElementById('siteEmoji').value = site.emoji || '';
   document.getElementById('siteTag').value = site.tag || '';
   document.getElementById('siteTitle').value = site.title || '';
   document.getElementById('siteDesc').value = site.desc || '';
@@ -860,7 +847,7 @@ function labOpenSiteForm(id){
 }
 function closeSiteModal(){ document.getElementById('siteModal').classList.remove('show'); editingSiteId = null; }
 
-document.getElementById('siteModalSaveBtn').addEventListener('click',()=>{const data={emoji:document.getElementById('siteEmoji').value.trim(),tag:document.getElementById('siteTag').value.trim(),title:document.getElementById('siteTitle').value.trim(),desc:document.getElementById('siteDesc').value.trim(),url:document.getElementById('siteUrl').value.trim()},titleEl=document.getElementById('siteTitle'),urlEl=document.getElementById('siteUrl');titleEl.removeAttribute('aria-invalid');urlEl.removeAttribute('aria-invalid');if(!data.title){titleEl.setAttribute('aria-invalid','true');titleEl.focus();return}if(!validateUrl(data.url,{allowRelative:true})){urlEl.setAttribute('aria-invalid','true');urlEl.focus();return}if(editingSiteId){const idx=labSitesData.findIndex(s=>s.id===editingSiteId);if(idx!==-1)labSitesData[idx]={...labSitesData[idx],...data}}else labSitesData.push({id:'site'+Date.now(),...data});renderLabSites();closeSiteModal()});
+document.getElementById('siteModalSaveBtn').addEventListener('click',()=>{const data={tag:document.getElementById('siteTag').value.trim(),title:document.getElementById('siteTitle').value.trim(),desc:document.getElementById('siteDesc').value.trim(),url:document.getElementById('siteUrl').value.trim()},titleEl=document.getElementById('siteTitle'),urlEl=document.getElementById('siteUrl');titleEl.removeAttribute('aria-invalid');urlEl.removeAttribute('aria-invalid');if(!data.title){titleEl.setAttribute('aria-invalid','true');titleEl.focus();return}if(!validateUrl(data.url,{allowRelative:true})){urlEl.setAttribute('aria-invalid','true');urlEl.focus();return}if(editingSiteId){const idx=labSitesData.findIndex(s=>s.id===editingSiteId);if(idx!==-1)labSitesData[idx]={...labSitesData[idx],...data}}else labSitesData.push({id:'site'+Date.now(),...data});renderLabSites();closeSiteModal()});
 
 function labRemoveSite(id){
   labSitesData = labSitesData.filter(s => s.id !== id);
@@ -881,7 +868,7 @@ function addComingSoonChip(){
 }
 function removeComingSoonChip(i){ comingSoonTags.splice(i,1); renderComingSoonChips(); }
 
-async function loadLabFields(){showAlert('labStatus','<i class="fa-solid fa-spinner fa-spin"></i> Loading...','alert-load');try{const file=await getFile('lab.html');if(!file)throw new Error('lab.html not found');document.querySelectorAll('.fld-lab').forEach(el=>{const key=el.dataset.key;if(key==='hisab-download'){const m=file.content.match(/id="hisab-download-link"[^>]*href="([^"]*)"/);if(m)el.value=m[1];return}const s=file.content.indexOf(`<!-- EDIT:${key}:START -->`),e=file.content.indexOf(`<!-- EDIT:${key}:END -->`);if(s===-1||e===-1)return;el.value=htmlToText(file.content.slice(s+`<!-- EDIT:${key}:START -->`.length,e))});for(const gk of ['game1','game2']){const m=file.content.match(new RegExp(`id="${gk}-play-link"[^>]*href="([^"]*)"`)),linkEl=document.querySelector(`.fld-lab[data-key="${gk}-link"]`);if(m&&linkEl)linkEl.value=m[1]}labSitesData=[];const siteRe=/<!-- SITE:([\w-]+):START -->([\s\S]*?)<!-- SITE:\1:END -->/g;let sm;while((sm=siteRe.exec(file.content))!==null){const parser=new DOMParser(),doc=parser.parseFromString(`<div>${sm[2]}</div>`,'text/html'),emojiEl=doc.querySelector('.sf-emoji, .sc-emoji'),tagEl=doc.querySelector('.sf-tag, .sc-tag'),titleEl=doc.querySelector('.sf-h, .sc-h'),descEl=doc.querySelector('.sf-p, .sc-p'),linkEl=doc.querySelector('a');labSitesData.push({id:sm[1],emoji:emojiEl?emojiEl.textContent.trim():'',tag:tagEl?tagEl.textContent.trim():'',title:titleEl?titleEl.textContent.trim():'',desc:descEl?descEl.textContent.trim():'',url:(linkEl&&validateUrl(linkEl.getAttribute('href'),{allowRelative:true}))?linkEl.getAttribute('href'):''})}renderLabSites();comingSoonTags=[];const csS=file.content.indexOf('<!-- EDIT:coming-soon:START -->'),csE=file.content.indexOf('<!-- EDIT:coming-soon:END -->');if(csS!==-1&&csE!==-1){const parser=new DOMParser(),doc=parser.parseFromString(`<div>${file.content.slice(csS+'<!-- EDIT:coming-soon:START -->'.length,csE)}</div>`,'text/html');comingSoonTags=Array.from(doc.querySelectorAll('.coming-pill')).map(p=>p.textContent.trim())}renderComingSoonChips();showAlert('labStatus','<i class="fa-solid fa-circle-check"></i> Loaded.','alert-ok');return true}catch(e){showErrorAlert('labStatus',e.message);return false}}
+async function loadLabFields(){showAlert('labStatus','<i class="fa-solid fa-spinner fa-spin"></i> Loading...','alert-load');try{const file=await getFile('lab.html');if(!file)throw new Error('lab.html not found');document.querySelectorAll('.fld-lab').forEach(el=>{const key=el.dataset.key;if(key==='hisab-download'){const m=file.content.match(/id="hisab-download-link"[^>]*href="([^"]*)"/);if(m)el.value=m[1];return}const s=file.content.indexOf(`<!-- EDIT:${key}:START -->`),e=file.content.indexOf(`<!-- EDIT:${key}:END -->`);if(s===-1||e===-1)return;el.value=htmlToText(file.content.slice(s+`<!-- EDIT:${key}:START -->`.length,e))});for(const gk of ['game1','game2']){const m=file.content.match(new RegExp(`id="${gk}-play-link"[^>]*href="([^"]*)"`)),linkEl=document.querySelector(`.fld-lab[data-key="${gk}-link"]`);if(m&&linkEl)linkEl.value=m[1]}labSitesData=[];const siteRe=/<!-- SITE:([\w-]+):START -->([\s\S]*?)<!-- SITE:\1:END -->/g;let sm;while((sm=siteRe.exec(file.content))!==null){const parser=new DOMParser(),doc=parser.parseFromString(`<div>${sm[2]}</div>`,'text/html'),tagEl=doc.querySelector('.sf-tag, .sc-tag'),titleEl=doc.querySelector('.sf-h, .sc-h'),descEl=doc.querySelector('.sf-p, .sc-p'),linkEl=doc.querySelector('a');labSitesData.push({id:sm[1],tag:tagEl?tagEl.textContent.trim():'',title:titleEl?titleEl.textContent.trim():'',desc:descEl?descEl.textContent.trim():'',url:(linkEl&&validateUrl(linkEl.getAttribute('href'),{allowRelative:true}))?linkEl.getAttribute('href'):''})}renderLabSites();comingSoonTags=[];const csS=file.content.indexOf('<!-- EDIT:coming-soon:START -->'),csE=file.content.indexOf('<!-- EDIT:coming-soon:END -->');if(csS!==-1&&csE!==-1){const parser=new DOMParser(),doc=parser.parseFromString(`<div>${file.content.slice(csS+'<!-- EDIT:coming-soon:START -->'.length,csE)}</div>`,'text/html');comingSoonTags=Array.from(doc.querySelectorAll('.coming-pill')).map(p=>p.querySelector('.next-name')?.textContent.trim()||p.textContent.trim())}renderComingSoonChips();showAlert('labStatus','<i class="fa-solid fa-circle-check"></i> Loaded.','alert-ok');return true}catch(e){showErrorAlert('labStatus',e.message);return false}}
 
 
 async function saveLabFields(){
@@ -914,13 +901,13 @@ async function saveLabFields(){
     const existingSiteRe = /<!-- SITE:[\w-]+:START -->[\s\S]*?<!-- SITE:[\w-]+:END -->\s*/g;
     content = content.replace(existingSiteRe, '');
     const siteBlocks = labSitesData.map(site => `<!-- SITE:${site.id}:START -->
-      <a href="${escapeHtml(site.url)}" target="_blank" class="site-card reveal" rel="noopener noreferrer">
-        <div class="sc-visual"><div class="sc-emoji">${site.emoji}</div></div>
-        <div class="sc-body">
-          <div class="sc-tag">${escapeHtml(site.tag)}</div>
-          <div class="sc-h">${escapeHtml(site.title)}</div>
-          <p class="sc-p">${escapeHtml(site.desc)}</p>
-        </div>
+      <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="project-card site-card reveal">
+        <span class="site-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+        <span class="site-overline">${escapeHtml(site.tag)}</span><span class="project-meta"><span class="type-tag">Website</span><span class="status-tag status-live">Live</span></span>
+        <h3 class="project-title sc-h">${escapeHtml(site.title)}</h3>
+        <p class="project-description sc-p">${escapeHtml(site.desc)}</p>
+        <span class="primary-button">Visit Site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="sc-tag" hidden>${escapeHtml(site.tag)}</span>
       </a>
       <!-- SITE:${site.id}:END -->`).join('\n      ');
     const sIM = content.indexOf(siteInsertMark);
@@ -931,7 +918,7 @@ async function saveLabFields(){
     const csStart = '<!-- EDIT:coming-soon:START -->', csEnd = '<!-- EDIT:coming-soon:END -->';
     const csS = content.indexOf(csStart), csE = content.indexOf(csEnd);
     if(csS !== -1 && csE !== -1){
-      const pillsHtml = comingSoonTags.map(t => `<div class="coming-pill">${escapeHtml(t)}</div>`).join('\n      ');
+      const pillsHtml = comingSoonTags.map(t => `<li class="coming-pill"><span class="next-name">${escapeHtml(t)}</span><span class="status-tag">Planned</span></li>`).join('\n          ');
       content = content.slice(0, csS + csStart.length) + '\n      ' + pillsHtml + '\n      ' + content.slice(csE);
     }
 
@@ -982,298 +969,13 @@ async function saveContactFields(){
   finally { btn.disabled = false; }
 }
 
-/* ══════════════════════════════════════
-   BLOG (blog.html) — full CRUD, ported from the standalone blog admin
-══════════════════════════════════════ */
+/* Blog state shared with the focused CRUD module loaded below. */
 const BLOG_INSERT_MARK = '<!-- ADMIN:INSERT-AFTER -->';
 let blogCurrentLang = 'en';
 let blogEditingId = null;
 let blogEditingOriginalDateTime = null;
-let blogSelectedImageFile = null;
-let blogExistingImagePath = null;
-let blogSelectedVideoFile = null;
-let blogExistingVideoPath = null;
-let blogVideoMode = 'yt';
-
-function switchBlogTab(name){
-  document.querySelectorAll('.subtab').forEach(t => t.classList.toggle('active', t.dataset.sub === name));
-  document.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
-  document.getElementById('blogtab-' + name).classList.add('active');
-  if(name === 'posts') blogLoadPostsList();
-}
-
-function blogSetLang(lang){
-  blogCurrentLang = lang;
-  document.getElementById('blogLangEn').classList.toggle('active', lang === 'en');
-  document.getElementById('blogLangBn').classList.toggle('active', lang === 'bn');
-  blogUpdatePreview();
-}
-
-async function blogHandleImageSelect(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  try {
-    const compressed = await compressImage(file);
-    blogSelectedImageFile = compressed;
-    blogExistingImagePath = null;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      document.getElementById('blogImagePreviewImg').src = ev.target.result;
-      document.getElementById('blogImagePreviewWrap').style.display = 'flex';
-      blogUpdatePreview();
-    };
-    reader.readAsDataURL(compressed);
-  } catch(err){
-    showAlert('blogPublishStatus', '<i class="fa-solid fa-circle-xmark"></i> ' + err.message, 'alert-bad');
-  }
-}
-function blogClearImage(){
-  blogSelectedImageFile = null; blogExistingImagePath = null;
-  document.getElementById('blogImageFile').value = '';
-  document.getElementById('blogImagePreviewWrap').style.display = 'none';
-  blogUpdatePreview();
-}
-function blogSetVideoMode(mode){
-  blogVideoMode = mode;
-  document.getElementById('blogVidYt').classList.toggle('active', mode === 'yt');
-  document.getElementById('blogVidUp').classList.toggle('active', mode === 'upload');
-  document.getElementById('blogVideoYtWrap').style.display = mode === 'yt' ? 'block' : 'none';
-  document.getElementById('blogVideoUpWrap').style.display = mode === 'upload' ? 'block' : 'none';
-  blogUpdatePreview();
-}
-function blogHandleVideoSelect(e){const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('video/')){showErrorAlert('blogPublishStatus','Choose a valid video file.');e.target.value='';return}if(file.size>20*1024*1024){showErrorAlert('blogPublishStatus','Video must be 20MB or smaller.');e.target.value='';return}blogSelectedVideoFile=file;document.getElementById('blogVideoFileName').textContent=`${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`;document.getElementById('blogVideoPreviewWrap').style.display='flex';blogUpdatePreview()}
-
-function blogClearVideo(){blogSelectedVideoFile=null;blogExistingVideoPath=null;document.getElementById('blogVideoFile').value='';document.getElementById('blogVideoPreviewWrap').style.display='none';document.getElementById('blogVideoFileName').textContent='';blogUpdatePreview()}
-
-function extractYouTubeId(url){
-  if(!url) return null;
-  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
-  return m ? m[1] : null;
-}
-function formatDateTime(d){
-  const datePart = d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-  const timePart = d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', hour12:true });
-  return `${datePart} · ${timePart}`;
-}
-
-function blogBuildArticleBlock(id, title, tag, content, quote, lang, dateTimeStr, imagePath, videoPath, videoUrl){
-  const h1Class = lang === 'bn' ? 'article-h1-bn' : 'article-h1';
-  const paragraphs = content.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-  const pHtml = paragraphs.map(p => `        <p class="article-p">${escapeHtml(p)}</p>`).join('\n\n');
-  const quoteHtml = quote && quote.trim() ? `\n\n        <div class="article-quote">\n          <p>${escapeHtml(quote.trim())}</p>\n        </div>` : '';
-  const finalDateTime = dateTimeStr || formatDateTime(new Date());
-  let mediaHtml = '';
-  if(imagePath) mediaHtml += `\n\n        <div class="article-image">\n          <img src="${escapeHtml(imagePath)}" alt="${escapeHtml(title)}">\n        </div>`;
-  if(videoPath) mediaHtml += `\n\n        <div class="article-video">\n          <video controls src="${escapeHtml(videoPath)}"></video>\n        </div>`;
-  else if(videoUrl){
-    const ytId = extractYouTubeId(videoUrl);
-    if(ytId) mediaHtml += `\n\n        <div class="article-video">\n          <iframe src="https://www.youtube.com/embed/${ytId}" title="video" allowfullscreen loading="lazy"></iframe>\n        </div>`;
-  }
-  return `<!-- POST:${id}:START -->
-      <article class="article reveal visible" id="${escapeHtml(id)}">
-        <div class="article-meta">
-          <span class="article-tag">${escapeHtml(tag || 'Reflection')}</span>
-          <span class="article-date">${escapeHtml(finalDateTime)}</span>
-        </div>
-        <h1 class="${h1Class}">${escapeHtml(title)}</h1>${mediaHtml}
-
-${pHtml}${quoteHtml}
-      </article>
-<!-- POST:${id}:END -->
-`;
-}
-
-function blogUpdatePreview(){const title=document.getElementById('blogTitle').value.trim(),tag=document.getElementById('blogTag').value.trim(),content=document.getElementById('blogContent').value.trim(),quote=document.getElementById('blogQuote').value.trim(),box=document.getElementById('blogPreviewBox'),hasImage=!!(blogSelectedImageFile||blogExistingImagePath),hasVideo=!!(blogSelectedVideoFile||blogExistingVideoPath||document.getElementById('blogVideoUrl').value.trim());if(!title&&!content&&!hasImage&&!hasVideo){box.innerHTML='<span style="color:var(--dim)">Start typing to preview...</span>';return}const paragraphs=content.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);let html=`<div style="font-size:11px;color:var(--dim);margin-bottom:6px;">${escapeHtml(tag||'Reflection')} · ${formatDateTime(new Date())}</div>`;html+=`<div style="font-weight:800;font-size:15px;margin-bottom:8px;">${escapeHtml(title||'Title')}</div>`;const imageSrc=document.getElementById('blogImagePreviewImg').src;if(hasImage&&imageSrc)html+=`<img src="${escapeHtml(imageSrc)}" alt="" style="max-width:140px;border-radius:8px;margin-bottom:8px;display:block;">`;paragraphs.forEach(p=>{html+=`<div style="font-size:13px;color:var(--sub);margin-bottom:6px;white-space:pre-wrap;">${escapeHtml(p)}</div>`});if(quote)html+=`<div style="border-left:2px solid var(--text);padding-left:10px;font-style:italic;margin-top:8px;">${escapeHtml(quote)}</div>`;if(hasVideo)html+=`<div style="margin-top:10px;font-size:11px;color:var(--dim);"><i class="fa-solid fa-video"></i> Video attached</div>`;box.innerHTML=html}
-
-
-function blogEnterEditMode(id, title, tag, contentText, quoteText, lang, dateTimeStr){
-  blogEditingId = id;
-  blogEditingOriginalDateTime = dateTimeStr;
-  document.getElementById('blogFormTitle').textContent = 'Edit Post';
-  document.getElementById('blogEditingFlag').classList.add('show');
-  document.getElementById('blogEditingTitle').textContent = title;
-  document.getElementById('blogPublishBtnText').textContent = 'Save Changes';
-  document.getElementById('blogTitle').value = title;
-  document.getElementById('blogTag').value = tag;
-  document.getElementById('blogContent').value = contentText;
-  document.getElementById('blogQuote').value = quoteText;
-  blogSetLang(lang);
-  blogUpdatePreview();
-  switchBlogTab('write');
-}
-function blogCancelEdit(){
-  blogEditingId = null; blogEditingOriginalDateTime = null;
-  document.getElementById('blogFormTitle').textContent = 'New Post';
-  document.getElementById('blogEditingFlag').classList.remove('show');
-  document.getElementById('blogPublishBtnText').textContent = 'Publish';
-  document.getElementById('blogTitle').value = '';
-  document.getElementById('blogTag').value = '';
-  document.getElementById('blogContent').value = '';
-  document.getElementById('blogQuote').value = '';
-  blogClearImage(); blogClearVideo();
-  document.getElementById('blogVideoUrl').value = '';
-  blogSetVideoMode('yt');
-  blogSetLang('en');
-  blogUpdatePreview();
-}
-
-function sanitizeFilename(name){ return name.replace(/[^\w.\-]+/g,'-').toLowerCase(); }
-
-async function blogUploadPendingMedia(){let imagePath=blogExistingImagePath,videoPath=blogExistingVideoPath;if(blogSelectedImageFile){const b64=await readFileAsBase64(blogSelectedImageFile),fname=`uploads/${Date.now()}-photo.jpg`;await putBinaryFile(fname,b64,null,`Upload image: ${fname}`);imagePath=fname}if(blogVideoMode==='upload'&&blogSelectedVideoFile){if(blogSelectedVideoFile.size>20*1024*1024)throw new Error('Video must be 20MB or smaller.');const b64=await readFileAsBase64(blogSelectedVideoFile),fname=`uploads/${Date.now()}-${sanitizeFilename(blogSelectedVideoFile.name)}`;await putBinaryFile(fname,b64,null,`Upload video: ${blogSelectedVideoFile.name}`);videoPath=fname}else if(blogVideoMode==='yt')videoPath=null;return{imagePath,videoPath}}
-
-
-async function blogSubmitPost(){
-  if(blogEditingId) await blogUpdatePost(); else await blogPublishPost();
-}
-
-async function blogPublishPost(){
-  const title = document.getElementById('blogTitle').value.trim();
-  const tag = document.getElementById('blogTag').value.trim();
-  const content = document.getElementById('blogContent').value.trim();
-  const quote = document.getElementById('blogQuote').value.trim();
-  if(!localStorage.getItem('gh_token')){ showAlert('blogPublishStatus','<i class="fa-solid fa-triangle-exclamation"></i> Connect in My Profile first','alert-bad'); return; }
-  if(!title || !content){ showAlert('blogPublishStatus','<i class="fa-solid fa-triangle-exclamation"></i> Title and content required','alert-bad'); return; }
-  const btn = document.getElementById('blogPublishBtn');
-  btn.disabled = true;
-  showAlert('blogPublishStatus','<i class="fa-solid fa-spinner fa-spin"></i> Publishing...','alert-load');
-  try {
-    const file = await getFile('blog.html');
-    if(!file) throw new Error('blog.html not found');
-    if(!file.content.includes(BLOG_INSERT_MARK)) throw new Error('Admin marker not found in blog.html');
-    const { imagePath, videoPath } = await blogUploadPendingMedia();
-    const videoUrlVal = blogVideoMode === 'yt' ? normalizeYoutubeUrl(document.getElementById('blogVideoUrl').value) : '';
-    const newId = 'post-' + Date.now();
-    const block = blogBuildArticleBlock(newId, title, tag, content, quote, blogCurrentLang, null, imagePath, videoPath, videoUrlVal);
-    const updatedContent = file.content.replace(BLOG_INSERT_MARK, BLOG_INSERT_MARK + '\n\n' + block);
-    await putFile('blog.html', updatedContent, file.sha, `Add blog post: ${title}`);
-    showAlert('blogPublishStatus','<i class="fa-solid fa-circle-check"></i> Published!','alert-ok');
-    blogCancelEdit();
-    blogLoadPostsList();
-  } catch(e){ showAlert('blogPublishStatus','<i class="fa-solid fa-circle-xmark"></i> ' + e.message,'alert-bad'); }
-  finally { btn.disabled = false; }
-}
-
-async function blogUpdatePost(){
-  const title = document.getElementById('blogTitle').value.trim();
-  const tag = document.getElementById('blogTag').value.trim();
-  const content = document.getElementById('blogContent').value.trim();
-  const quote = document.getElementById('blogQuote').value.trim();
-  if(!title || !content){ showAlert('blogPublishStatus','<i class="fa-solid fa-triangle-exclamation"></i> Title and content required','alert-bad'); return; }
-  const btn = document.getElementById('blogPublishBtn');
-  btn.disabled = true;
-  showAlert('blogPublishStatus','<i class="fa-solid fa-spinner fa-spin"></i> Saving...','alert-load');
-  try {
-    const file = await getFile('blog.html');
-    if(!file) throw new Error('blog.html not found');
-    const startTag = `<!-- POST:${blogEditingId}:START -->`, endTag = `<!-- POST:${blogEditingId}:END -->`;
-    const s = file.content.indexOf(startTag), e = file.content.indexOf(endTag);
-    if(s === -1 || e === -1) throw new Error('Post not found');
-    const { imagePath, videoPath } = await blogUploadPendingMedia();
-    const videoUrlVal = blogVideoMode === 'yt' ? normalizeYoutubeUrl(document.getElementById('blogVideoUrl').value) : '';
-    const newBlock = blogBuildArticleBlock(blogEditingId, title, tag, content, quote, blogCurrentLang, blogEditingOriginalDateTime, imagePath, videoPath, videoUrlVal).trim();
-    const updatedContent = file.content.slice(0, s) + newBlock + file.content.slice(e + endTag.length);
-    await putFile('blog.html', updatedContent, file.sha, `Update blog post: ${title}`);
-    showAlert('blogPublishStatus','<i class="fa-solid fa-circle-check"></i> Saved!','alert-ok');
-    blogCancelEdit();
-    blogLoadPostsList();
-  } catch(e){ showAlert('blogPublishStatus','<i class="fa-solid fa-circle-xmark"></i> ' + e.message,'alert-bad'); }
-  finally { btn.disabled = false; }
-}
-
 let blogPendingDeleteId = null, blogPendingDeleteTitle = null, blogPendingDeleteIsPost = false;
-
-async function blogStartEditPost(id){
-  try {
-    const file = await getFile('blog.html');
-    if(!file) throw new Error('blog.html not found');
-    const startTag = `<!-- POST:${id}:START -->`, endTag = `<!-- POST:${id}:END -->`;
-    const s = file.content.indexOf(startTag), e = file.content.indexOf(endTag);
-    if(s === -1 || e === -1) throw new Error('Post not found');
-    const blockHtml = file.content.slice(s + startTag.length, e);
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(`<div>${blockHtml}</div>`, 'text/html');
-    const article = doc.querySelector('article');
-    if(!article) throw new Error('Could not read this post');
-    const h1 = article.querySelector('.article-h1, .article-h1-bn');
-    const tagEl = article.querySelector('.article-tag');
-    const dateEl = article.querySelector('.article-date');
-    const quoteEl = article.querySelector('.article-quote p');
-    const imgEl = article.querySelector('.article-image img');
-    const videoEl = article.querySelector('.article-video video');
-    const iframeEl = article.querySelector('.article-video iframe');
-    const paragraphs = Array.from(article.querySelectorAll('.article-p')).map(p => p.textContent.trim());
-    const lang = h1 && h1.classList.contains('article-h1-bn') ? 'bn' : 'en';
-
-    blogClearImage(); blogClearVideo();
-    document.getElementById('blogVideoUrl').value = '';
-    blogSetVideoMode('yt');
-    if(imgEl){
-      blogExistingImagePath = imgEl.getAttribute('src');
-      document.getElementById('blogImagePreviewImg').src = blogExistingImagePath;
-      document.getElementById('blogImagePreviewWrap').style.display = 'flex';
-    }
-    if(videoEl){
-      blogSetVideoMode('upload');
-      blogExistingVideoPath = videoEl.getAttribute('src');
-      document.getElementById('blogVideoFileName').textContent = '(existing video — choose a new file to replace)';
-      document.getElementById('blogVideoPreviewWrap').style.display = 'flex';
-    } else if(iframeEl){
-      const src = iframeEl.getAttribute('src') || '';
-      const idMatch = src.match(/embed\/([\w-]{11})/);
-      if(idMatch) document.getElementById('blogVideoUrl').value = `https://youtube.com/watch?v=${idMatch[1]}`;
-      blogSetVideoMode('yt');
-    }
-
-    blogEnterEditMode(id, h1 ? h1.textContent.trim() : '', tagEl ? tagEl.textContent.trim() : '', paragraphs.join('\n\n'), quoteEl ? quoteEl.textContent.trim() : '', lang, dateEl ? dateEl.textContent.trim() : null);
-  } catch(e){ showErrorAlert('blogPublishStatus','Could not load post — '+e.message); }
-}
-
-function blogDeletePost(id, title){
-  blogPendingDeleteId = id; blogPendingDeleteTitle = title; blogPendingDeleteIsPost = true;
-  document.getElementById('deleteModalTitle').textContent = title;
-  document.getElementById('deleteModal').classList.add('show');
-}
-
-async function blogLoadPostsList(){
-  const listEl = document.getElementById('blogPostsList');
-  if(!localStorage.getItem('gh_token')){ listEl.innerHTML = '<div class="item-empty">Connect first.</div>'; return; }
-  listEl.innerHTML = '<div class="item-empty"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
-  try {
-    const file = await getFile('blog.html');
-    if(!file) throw new Error('blog.html not found');
-    const regex = /<!-- POST:([\w-]+):START -->([\s\S]*?)<!-- POST:\1:END -->/g;
-    let match, html = '', count = 0;
-    while((match = regex.exec(file.content)) !== null){
-      const id = match[1];
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(`<div>${match[2]}</div>`, 'text/html');
-      const article = doc.querySelector('article');
-      if(!article) continue;
-      const h1 = article.querySelector('.article-h1, .article-h1-bn');
-      const tagEl = article.querySelector('.article-tag');
-      const dateEl = article.querySelector('.article-date');
-      const titleText = h1 ? h1.textContent.trim() : '(untitled)';
-      html += `<div class="item-row">
-        <div class="item-row-head">
-          <div class="item-row-title">${escapeHtml(titleText)}</div>
-          <div class="item-row-actions">
-            <button class="btn-icon" data-baction="edit" data-bid="${escapeHtml(id)}" title="Edit"><i class="fa-solid fa-pen"></i></button>
-            <button class="btn-icon danger" data-baction="delete" data-bid="${escapeHtml(id)}" data-btitle="${escapeHtml(titleText)}" title="Delete"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-        <div style="font-size:11.5px;color:var(--dim);">${tagEl ? escapeHtml(tagEl.textContent.trim()) : ''} · ${dateEl ? escapeHtml(dateEl.textContent.trim()) : ''}</div>
-      </div>`;
-      count++;
-    }
-    listEl.innerHTML = count ? html : '<div class="item-empty">No posts yet.</div>';
-  } catch(e){ listEl.innerHTML = `<div class="item-empty" style="color:var(--bad);">${escapeHtml(e.message)}</div>`; }
-}
-document.getElementById('blogPostsList').addEventListener('click', function(e){
-  const btn = e.target.closest('button[data-baction]');
-  if(!btn) return;
-  if(btn.dataset.baction === 'edit') blogStartEditPost(btn.dataset.bid);
-  else if(btn.dataset.baction === 'delete') blogDeletePost(btn.dataset.bid, btn.dataset.btitle);
-});
+function blogLoadPostsList(){ return window.blogLoadPostsListV3 ? window.blogLoadPostsListV3() : Promise.resolve(); }
 
 /* ══════════════════════════════════════
    SHARED DELETE MODAL (handles Blog posts)
@@ -1283,29 +985,14 @@ function closeDeleteModal(){
   blogPendingDeleteId = null; blogPendingDeleteTitle = null; blogPendingDeleteIsPost = false;
 }
 document.getElementById('confirmDeleteBtn').addEventListener('click', async function(){
-  if(window.blogV3HandleDelete){await window.blogV3HandleDelete(this);return}
-  if(!blogPendingDeleteIsPost) { closeDeleteModal(); return; }
-  const id = blogPendingDeleteId, title = blogPendingDeleteTitle;
-  const btn = this;
-  btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-  try {
-    const file = await getFile('blog.html');
-    if(!file) throw new Error('blog.html not found');
-    const startTag = `<!-- POST:${id}:START -->`, endTag = `<!-- POST:${id}:END -->`;
-    const s = file.content.indexOf(startTag), e = file.content.indexOf(endTag);
-    if(s === -1 || e === -1) throw new Error('Post not found');
-    const updatedContent = file.content.slice(0, s) + file.content.slice(e + endTag.length);
-    await putFile('blog.html', updatedContent, file.sha, `Delete blog post: ${title}`);
-    if(blogEditingId === id) blogCancelEdit();
-    closeDeleteModal();
-    blogLoadPostsList();
-  } catch(e){ showErrorAlert('blogPublishStatus','Could not delete — '+e.message); }
-  finally { btn.disabled = false; btn.innerHTML = 'Delete'; }
-});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('siteModal').classList.contains('show'))closeSiteModal();else if(document.getElementById('deleteModal').classList.contains('show'))closeDeleteModal();else if(document.getElementById('drawer').classList.contains('open'))closeDrawer()}});
+  if(window.blogV3HandleDelete) await window.blogV3HandleDelete(this);
+  else closeDeleteModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('siteModal').classList.contains('show'))closeSiteModal();else if(document.getElementById('deleteModal').classList.contains('show'))closeDeleteModal();else if(document.getElementById('drawer').classList.contains('open'))closeDrawer()}});
 ['deleteModal','siteModal'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{if(e.target===el){id==='deleteModal'?closeDeleteModal():closeSiteModal()}})});
 document.getElementById('gatePw').addEventListener('input',()=>document.getElementById('gateErr').classList.remove('show'));
 
 </script>
-<script src="assets/js/admin-blog-v3.js?v=blog-admin-6" defer></script>
+<script src="assets/js/admin-blog-v3.js?v=blog-admin-7" defer></script>
 </body>
 </html>
