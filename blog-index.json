@@ -1,14 +1,3 @@
 {
-  "posts": [
-    {
-      "id": "post-1798212692692",
-      "title": "Hi",
-      "tag": "Hi",
-      "dateLabel": "December 25, 2026",
-      "publishedAt": "2026-12-25T15:31:33.990Z",
-      "excerpt": "Hi",
-      "thumbnail": "uploads/post-1798212692692-image-1-1798212693983.jpg",
-      "thumbnailAlt": "HI"
-    }
-  ]
+  "posts": []
 }
