@@ -24,6 +24,11 @@
           anchor.target = '_blank';
           anchor.rel = 'noopener noreferrer';
         });
+        document.querySelectorAll(`[data-social-key="${key}"]`).forEach(anchor => {
+          anchor.href = url.href;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+        });
       });
     })
     .catch(() => {});

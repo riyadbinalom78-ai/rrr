@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
 <title>Admin · Riyad Bin Alom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +30,7 @@ details.mini{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-two{grid-template-columns:1fr}}@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 80px}.topbar-inner{padding:0 14px}.topbar-meta{gap:5px}.section-tag{display:none}.page-title{font-size:23px}.dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:14px}.stat-value{font-size:20px}.profile-hero{align-items:flex-start;flex-direction:column}.profile-status{align-self:flex-start}.quick-actions{grid-template-columns:1fr}.row-inline{flex-wrap:wrap}}@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr}.gate-card{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="assets/css/portfolio.css?v=perf-8">
+<link rel="stylesheet" href="assets/css/admin-polish.css?v=admin-ui-1">
 <script src="assets/js/theme-boot.js"></script>
 <script src="assets/js/theme.js?v=theme-toggle-2" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -446,10 +448,6 @@ function lockPanel(){
   location.reload();
 }
 
-if(sessionStorage.getItem('admin_unlocked') === '1'){
-  unlockApp();
-}
-
 /* ══════════════════════════════════════
    DRAWER NAV / SECTION SWITCHING
 ══════════════════════════════════════ */
@@ -475,6 +473,7 @@ function goSection(name){const target=document.getElementById('sec-'+name);if(!t
 ══════════════════════════════════════ */
 const API_BASE='https://api.github.com',GITHUB_API_VERSION='2022-11-28',FETCH_TIMEOUT_MS=20000;
 const SECTION_LOADERS={home:loadHomeFields,about:loadAboutFields,skill:loadSkillFields,blog:blogLoadPostsList,lab:loadLabFields,contact:loadContactFields};
+if(sessionStorage.getItem('admin_unlocked') === '1') unlockApp();
 function getAuthHeaders(){const token=localStorage.getItem('gh_token');return{'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':GITHUB_API_VERSION}}
 function requireConnection(){if(!localStorage.getItem('gh_token')||!localStorage.getItem('gh_owner')||!localStorage.getItem('gh_repo'))throw new Error('Connect to GitHub from My Profile first.')}
 async function githubFetch(path,options={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),FETCH_TIMEOUT_MS);try{const res=await fetch(`${API_BASE}${path}`,{...options,headers:{...getAuthHeaders(),...(options.headers||{})},signal:controller.signal,cache:'no-store'});if(!res.ok){const payload=await res.json().catch(()=>({}));const remaining=res.headers.get('X-RateLimit-Remaining');throw new Error((payload.message||`GitHub API error ${res.status}`)+(remaining==='0'?' GitHub API rate limit is exhausted.':''))}return res.status===204?null:res.json()}catch(e){if(e.name==='AbortError')throw new Error('Request timed out. Check your connection and try again.');throw e}finally{clearTimeout(timer)}}
@@ -993,6 +992,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 document.getElementById('gatePw').addEventListener('input',()=>document.getElementById('gateErr').classList.remove('show'));
 
 </script>
-<script src="assets/js/admin-blog-v3.js?v=blog-admin-7" defer></script>
+<script src="assets/js/admin-blog-v3.js?v=blog-admin-9" defer></script>
 </body>
 </html>

@@ -136,6 +136,13 @@
   }
 
   const escAttr = value => escapeHtml(String(value || ''));
+  function formatDateTime(value) {
+    const date = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    }).format(date);
+  }
   function buildArticle(id, title, tag, content, quote, lang, originalDate, publishedAt, images) {
     const now = new Date();
     const iso = publishedAt || now.toISOString();
@@ -184,14 +191,16 @@ ${pHtml}${quoteHtml}
       const doc = new DOMParser().parseFromString(match[2], 'text/html');
       const article = doc.querySelector('article');
       const title = article?.querySelector('.article-h1, .article-h1-bn')?.textContent.trim();
-      if (!article || !title) continue;
+      if (!article) continue;
       const image = article.querySelector('.article-gallery img, .article-image img');
+      const excerpt = Array.from(article.querySelectorAll('.article-p')).map(p => p.textContent.trim()).find(Boolean)?.slice(0, 170) || '';
+      if (!title && !excerpt) continue;
       posts.push({
-        id: match[1], title,
+        id: match[1], title: title || '',
         tag: article.querySelector('.article-tag')?.textContent.trim() || 'Reflection',
         dateLabel: article.querySelector('.article-date')?.textContent.trim() || '',
         publishedAt: article.dataset.publishedAt || '',
-        excerpt: Array.from(article.querySelectorAll('.article-p')).map(p => p.textContent.trim()).find(Boolean)?.slice(0, 170) || '',
+        excerpt,
         thumbnail: image?.getAttribute('src') || '',
         thumbnailAlt: image?.getAttribute('alt') || ''
       });
